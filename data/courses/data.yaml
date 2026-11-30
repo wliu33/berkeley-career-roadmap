@@ -1,0 +1,92 @@
+department: Data Science (DATA)
+catalog_year: "2025-26"
+courses:
+  - code: DATA C8
+    title: Foundations of Data Science
+    units: 4
+    level: lower
+    cross_listed: [COMPSCI C8, INFO C8, STAT C8]
+    description: >-
+      Introductory data science: Python programming, tables, visualization, sampling,
+      hypothesis testing, and prediction using real-world datasets. Designed for students
+      with no prior programming experience.
+    prerequisites: null
+    prerequisites_note: High school algebra recommended.
+    verification: unverified
+
+  - code: DATA C88C
+    title: Computational Structures in Data Science
+    units: 4
+    level: lower
+    cross_listed: [COMPSCI C88C]
+    description: >-
+      Core programming concepts (functions, recursion, data abstraction, objects) for data
+      science students; a common alternative to COMPSCI 61A for the Data Science major.
+    prerequisites: DATA C8*
+    verification: unverified
+
+  - code: DATA C100
+    title: Principles and Techniques of Data Science
+    units: 4
+    level: upper
+    cross_listed: [COMPSCI C100, STAT C100]
+    description: >-
+      The data science lifecycle end to end: data cleaning with pandas, SQL, visualization,
+      feature engineering, linear and logistic regression, and model evaluation.
+    prerequisites: DATA C8 and (COMPSCI 61A or DATA C88C) and (MATH 54* or EECS 16A* or MATH 56*)
+    prerequisites_note: ENGIN 7 is also accepted in place of COMPSCI 61A/C88C in some terms; the linear algebra requirement may be satisfied concurrently.
+    verification: unverified
+
+  - code: DATA 101
+    title: Data Engineering
+    units: 4
+    level: upper
+    description: >-
+      Designing and operating data systems: relational and non-relational models, data
+      preparation and pipelines, transactions, and data at scale.
+    prerequisites: DATA C100 and (COMPSCI 61B or COMPSCI 61BL)
+    prerequisites_note: Confirm whether COMPSCI 61B is required or only recommended for the current term.
+    verification: unverified
+
+  - code: DATA C102
+    title: Data, Inference, and Decisions
+    units: 4
+    level: upper
+    cross_listed: [STAT C102]
+    description: >-
+      Decision-making under uncertainty: hypothesis testing at scale, Bayesian inference,
+      causal inference, and bandits/sequential decision making.
+    prerequisites: DATA C100 and (DATA C140 or STAT 134 or EECS 126)
+    verification: unverified
+
+  - code: DATA C104
+    title: Human Contexts and Ethics of Data
+    units: 4
+    level: upper
+    cross_listed: [HISTORY C184D, STS C104D]
+    description: >-
+      Historical, social, legal, and ethical dimensions of data and computing; satisfies the
+      Data Science major's Human Contexts and Ethics requirement.
+    prerequisites: null
+    verification: unverified
+
+  - code: DATA C140
+    title: Probability for Data Science
+    units: 4
+    level: upper
+    cross_listed: [STAT C140]
+    description: >-
+      Probability with a computational emphasis: random variables, distributions, expectation,
+      Markov chains, and simulation in Python.
+    prerequisites: DATA C8 and MATH 1B and (MATH 54* or EECS 16A* or MATH 56*)
+    verification: unverified
+
+  - code: DATA 144
+    title: Data Mining and Analytics
+    units: 3
+    level: upper
+    description: >-
+      Applied data mining: clustering, classification, association rules, and analytics on
+      large datasets.
+    prerequisites: DATA C100
+    verification: unverified

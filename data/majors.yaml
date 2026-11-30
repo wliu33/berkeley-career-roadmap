@@ -1,0 +1,186 @@
+# Undergraduate majors. Requirement lists are simplified summaries of lower-division
+# (and selected upper-division) requirements. They are NOT complete degree audits.
+# `one_of` = choose one option; an option may itself be a list (take all of them).
+catalog_year: "2025-26"
+majors:
+  - id: data-science-ba
+    name: Data Science, BA
+    college: College of Computing, Data, and Society
+    verification: unverified
+    requirements:
+      - label: Foundations of Data Science
+        one_of: [DATA C8]
+      - label: Calculus I
+        one_of: [MATH 1A]
+      - label: Calculus II
+        one_of: [MATH 1B]
+      - label: Program structures
+        one_of: [COMPSCI 61A, DATA C88C]
+      - label: Data structures
+        one_of: [COMPSCI 61B, COMPSCI 61BL]
+      - label: Linear algebra
+        one_of: [MATH 54, EECS 16A, MATH 56]
+      - label: Principles and Techniques of Data Science
+        one_of: [DATA C100]
+      - label: Probability
+        one_of: [DATA C140, STAT 134, EECS 126]
+      - label: Inference and decisions
+        one_of: [DATA C102]
+      - label: Modeling, learning, and decision-making (one option)
+        one_of: [COMPSCI 189, STAT 154, COMPSCI 188, DATA 144]
+      - label: Human contexts and ethics (one option)
+        one_of: [DATA C104]
+    notes: >-
+      Also requires computational/inferential depth electives and a domain emphasis.
+      Check the official major page for the full, current list.
+
+  - id: computer-science-ba
+    name: Computer Science, BA
+    college: College of Computing, Data, and Society
+    verification: unverified
+    requirements:
+      - label: Structure and Interpretation of Computer Programs
+        one_of: [COMPSCI 61A]
+      - label: Data structures
+        one_of: [COMPSCI 61B, COMPSCI 61BL]
+      - label: Machine structures
+        one_of: [COMPSCI 61C]
+      - label: Discrete math and probability
+        one_of: [COMPSCI 70]
+      - label: Calculus I
+        one_of: [MATH 1A]
+      - label: Calculus II
+        one_of: [MATH 1B]
+      - label: Linear algebra
+        one_of: [MATH 54, MATH 56, [EECS 16A, EECS 16B]]
+    notes: >-
+      Upper division requires a set number of upper-division technical units (e.g. COMPSCI 170,
+      186, 162, 188, 189 are popular choices). Declaring requires meeting a GPA threshold in
+      prerequisite courses; check the current declaration policy.
+
+  - id: eecs-bs
+    name: Electrical Engineering and Computer Sciences, BS
+    college: College of Engineering
+    verification: unverified
+    requirements:
+      - label: Programming
+        one_of: [COMPSCI 61A]
+      - label: Data structures
+        one_of: [COMPSCI 61B, COMPSCI 61BL]
+      - label: Machine structures
+        one_of: [COMPSCI 61C]
+      - label: Discrete math and probability
+        one_of: [COMPSCI 70]
+      - label: Designing Information Devices and Systems I
+        one_of: [EECS 16A]
+      - label: Designing Information Devices and Systems II
+        one_of: [EECS 16B]
+      - label: Calculus
+        one_of: [[MATH 1A, MATH 1B]]
+    notes: Admission is through the College of Engineering. Also requires physics and engineering breadth.
+
+  - id: statistics-ba
+    name: Statistics, BA
+    college: College of Letters & Science
+    verification: unverified
+    requirements:
+      - label: Calculus
+        one_of: [[MATH 1A, MATH 1B]]
+      - label: Multivariable calculus
+        one_of: [MATH 53]
+      - label: Linear algebra
+        one_of: [MATH 54, MATH 56]
+      - label: Computing with data
+        one_of: [STAT 133]
+      - label: Probability
+        one_of: [STAT 134, DATA C140]
+      - label: Statistics
+        one_of: [STAT 135]
+      - label: Prediction / ML elective (one option)
+        one_of: [STAT 154]
+    notes: Additional upper-division electives and an applied cluster are required.
+
+  - id: economics-ba
+    name: Economics, BA
+    college: College of Letters & Science
+    verification: unverified
+    requirements:
+      - label: Introductory economics
+        one_of: [ECON 1]
+      - label: Calculus
+        one_of: [MATH 1A, MATH 16A]
+      - label: Statistics
+        one_of: [STAT 20, STAT 2, DATA C8]
+      - label: Intermediate microeconomics
+        one_of: [ECON 100A]
+      - label: Intermediate macroeconomics
+        one_of: [ECON 100B]
+      - label: Econometrics
+        one_of: [ECON 140]
+    notes: Upper-division economics electives are required.
+
+  - id: business-administration-bs
+    name: Business Administration, BS (Haas)
+    college: Haas School of Business
+    verification: unverified
+    requirements:
+      - label: Principles of Business
+        one_of: [UGBA 10]
+      - label: Economics
+        one_of: [ECON 1]
+      - label: Calculus
+        one_of: [MATH 1A, MATH 16A]
+      - label: Statistics
+        one_of: [STAT 20, STAT 2, DATA C8]
+    notes: Admission to Haas is competitive (continuing-student or direct-admit pathways). Core includes UGBA 102A and UGBA 103.
+
+  - id: molecular-cell-biology-ba
+    name: Molecular and Cell Biology, BA
+    college: College of Letters & Science
+    verification: unverified
+    requirements:
+      - label: General chemistry
+        one_of: [[CHEM 1A, CHEM 1AL]]
+      - label: Organic chemistry
+        one_of: [[CHEM 3A, CHEM 3AL, CHEM 3B]]
+      - label: General biology
+        one_of: [[BIOLOGY 1A, BIOLOGY 1AL, BIOLOGY 1B]]
+      - label: Physics
+        one_of: [[PHYSICS 8A, PHYSICS 8B]]
+      - label: Mathematics
+        one_of: [MATH 10A, MATH 1A]
+      - label: Biochemistry
+        one_of: [MCELLBI 102]
+    notes: Upper division depends on emphasis (e.g. Biochemistry, Neurobiology, Immunology).
+
+  - id: integrative-biology-ba
+    name: Integrative Biology, BA
+    college: College of Letters & Science
+    verification: unverified
+    requirements:
+      - label: General chemistry
+        one_of: [[CHEM 1A, CHEM 1AL]]
+      - label: Organic chemistry
+        one_of: [CHEM 3A]
+      - label: General biology
+        one_of: [[BIOLOGY 1A, BIOLOGY 1AL, BIOLOGY 1B]]
+      - label: Mathematics
+        one_of: [MATH 10A, MATH 1A]
+      - label: Human anatomy / physiology (common upper-division picks)
+        one_of: [INTEGBI 131, INTEGBI 132]
+    notes: Upper division depends on the chosen concentration (e.g. Human Biology & Health).
+
+  - id: public-health-ba
+    name: Public Health, BA
+    college: School of Public Health
+    verification: unverified
+    requirements:
+      - label: Biology
+        one_of: [BIOLOGY 1B]
+      - label: Calculus
+        one_of: [MATH 10A, MATH 1A, MATH 16A]
+      - label: Biostatistics
+        one_of: [PUBHLTH 142]
+      - label: Psychology / social science
+        one_of: [PSYCH 1]
+    notes: Admission is via a separate application after completing prerequisites.

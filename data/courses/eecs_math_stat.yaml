@@ -1,0 +1,136 @@
+department: EECS / Mathematics / Statistics
+catalog_year: "2025-26"
+courses:
+  - code: EECS 16A
+    title: Foundations of Signals, Dynamical Systems, and Information Processing
+    units: 4
+    level: lower
+    description: >-
+      Linear algebra through engineering applications: imaging, circuits, and
+      least squares, with hands-on labs.
+    prerequisites: MATH 1A*
+    verification: unverified
+
+  - code: EECS 16B
+    title: Designing Information Devices and Systems II
+    units: 4
+    level: lower
+    description: >-
+      Continues EECS 16A: differential equations, control, SVD/PCA, and robotics-oriented labs.
+    prerequisites: EECS 16A and MATH 1B*
+    verification: unverified
+
+  - code: EECS 126
+    title: Probability and Random Processes
+    units: 4
+    level: upper
+    description: Probability with applications to communication, networking, and machine learning.
+    prerequisites: COMPSCI 70 and (MATH 54 or EECS 16B)
+    verification: unverified
+
+  - code: MATH 1A
+    title: Calculus
+    units: 4
+    level: lower
+    description: Limits, derivatives, and integrals of functions of one variable.
+    prerequisites: null
+    prerequisites_note: Requires readiness in precalculus (see math placement guidance).
+    verification: unverified
+
+  - code: MATH 1B
+    title: Calculus
+    units: 4
+    level: lower
+    description: Integration techniques, sequences and series, and introductory differential equations.
+    prerequisites: MATH 1A
+    verification: unverified
+
+  - code: MATH 10A
+    title: Methods of Mathematics - Calculus, Statistics, and Combinatorics
+    units: 4
+    level: lower
+    description: Calculus and statistics oriented to the life sciences.
+    prerequisites: null
+    verification: unverified
+
+  - code: MATH 16A
+    title: Analytic Geometry and Calculus
+    units: 3
+    level: lower
+    description: Calculus for business and social-science students (accepted by some majors in place of MATH 1A).
+    prerequisites: null
+    verification: unverified
+
+  - code: MATH 53
+    title: Multivariable Calculus
+    units: 4
+    level: lower
+    description: Partial derivatives, multiple integrals, and vector calculus.
+    prerequisites: MATH 1B
+    verification: unverified
+
+  - code: MATH 54
+    title: Linear Algebra and Differential Equations
+    units: 4
+    level: lower
+    description: Matrices, vector spaces, eigenvalues, and linear differential equations.
+    prerequisites: MATH 1B
+    verification: unverified
+
+  - code: MATH 56
+    title: Linear Algebra
+    units: 4
+    level: lower
+    description: Computational linear algebra; accepted for linear algebra in some majors.
+    prerequisites: MATH 1A
+    verification: unverified
+
+  - code: STAT 2
+    title: Introduction to Statistics
+    units: 4
+    level: lower
+    description: Descriptive statistics, probability, sampling, and inference without calculus.
+    prerequisites: null
+    verification: unverified
+
+  - code: STAT 20
+    title: Introduction to Probability and Statistics
+    units: 4
+    level: lower
+    description: Data, probability, and inference with computing; common prerequisite for social-science majors.
+    prerequisites: null
+    prerequisites_note: Some terms list MATH 1A or equivalent as a prerequisite or corequisite.
+    verification: unverified
+
+  - code: STAT 133
+    title: Concepts in Computing with Data
+    units: 3
+    level: upper
+    description: Data manipulation, visualization, and reproducible workflows in R and the command line.
+    prerequisites: DATA C8 or STAT 20
+    verification: unverified
+
+  - code: STAT 134
+    title: Concepts of Probability
+    units: 4
+    level: upper
+    description: Random variables, distributions, expectation, limit theorems, and conditional probability.
+    prerequisites: MATH 1B
+    prerequisites_note: Linear algebra and an intro statistics course are recommended.
+    verification: unverified
+
+  - code: STAT 135
+    title: Concepts of Statistics
+    units: 4
+    level: upper
+    description: Estimation, hypothesis testing, regression, and analysis of variance.
+    prerequisites: STAT 134 and (MATH 54 or EECS 16A or MATH 56)
+    verification: unverified
+
+  - code: STAT 154
+    title: Modern Statistical Prediction and Machine Learning
+    units: 4
+    level: upper
+    description: Supervised and unsupervised learning from a statistical perspective.
+    prerequisites: STAT 133 and STAT 135 and (MATH 54 or MATH 56)
+    verification: unverified

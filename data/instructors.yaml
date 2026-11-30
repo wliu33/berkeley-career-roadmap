@@ -1,0 +1,12 @@
+# Optional: instructors for specific courses and terms, used to build Rate My Professors links.
+# Only add entries you have confirmed on the official class schedule (classes.berkeley.edu).
+# Rate My Professors has no public API and its terms prohibit scraping, so the app links to
+# RMP search pages rather than retrieving ratings.
+#
+# Example:
+# courses:
+#   COMPSCI 61A:
+#     - name: Jane Doe
+#       term: Fall 2026
+#       source: https://classes.berkeley.edu/...
+courses: {}

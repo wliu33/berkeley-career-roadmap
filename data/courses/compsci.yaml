@@ -1,0 +1,143 @@
+department: Computer Science (COMPSCI)
+catalog_year: "2025-26"
+courses:
+  - code: COMPSCI 61A
+    title: The Structure and Interpretation of Computer Programs
+    units: 4
+    level: lower
+    description: >-
+      Programming fundamentals in Python, Scheme, and SQL: higher-order functions, recursion,
+      data abstraction, object-oriented programming, interpreters, and declarative programming.
+    prerequisites: null
+    prerequisites_note: MATH 1A is recommended (may be taken concurrently).
+    verification: unverified
+
+  - code: COMPSCI 61B
+    title: Data Structures
+    units: 4
+    level: lower
+    description: >-
+      Data structures and algorithms in Java: lists, trees, hashing, heaps, graphs, sorting,
+      asymptotic analysis, and building larger software projects.
+    prerequisites: COMPSCI 61A or DATA C88C or ENGIN 7
+    verification: unverified
+
+  - code: COMPSCI 61BL
+    title: Data Structures and Programming Methodology (lab-based)
+    units: 4
+    level: lower
+    description: Lab-centric version of COMPSCI 61B, typically offered in summer.
+    prerequisites: COMPSCI 61A or DATA C88C or ENGIN 7
+    verification: unverified
+
+  - code: COMPSCI 61C
+    title: Great Ideas of Computer Architecture (Machine Structures)
+    units: 4
+    level: lower
+    description: >-
+      How computers run programs: C, memory management, RISC-V assembly, digital logic,
+      caches, parallelism, and performance.
+    prerequisites: COMPSCI 61A and (COMPSCI 61B or COMPSCI 61BL)
+    prerequisites_note: Equivalent programming experience may be accepted.
+    verification: unverified
+
+  - code: COMPSCI 70
+    title: Discrete Mathematics and Probability Theory
+    units: 4
+    level: lower
+    description: >-
+      Proofs, logic, graph theory, modular arithmetic, RSA, polynomials, counting, and discrete
+      and continuous probability.
+    prerequisites: COMPSCI 61A
+    prerequisites_note: Officially "sophomore mathematical maturity and programming experience equivalent to COMPSCI 61A".
+    verification: unverified
+
+  - code: COMPSCI 160
+    title: User Interface Design and Development
+    units: 4
+    level: upper
+    description: >-
+      Human-centered design: needfinding, prototyping, usability evaluation, and building
+      interactive applications.
+    prerequisites: COMPSCI 61B or COMPSCI 61BL
+    verification: unverified
+
+  - code: COMPSCI 161
+    title: Computer Security
+    units: 4
+    level: upper
+    description: >-
+      Memory safety, cryptography, web and network security, and designing secure systems.
+    prerequisites: COMPSCI 61C and COMPSCI 70
+    verification: unverified
+
+  - code: COMPSCI 162
+    title: Operating Systems and System Programming
+    units: 4
+    level: upper
+    description: >-
+      Processes, threads, concurrency, scheduling, virtual memory, file systems, and
+      distributed systems, with substantial systems-programming projects in C.
+    prerequisites: (COMPSCI 61B or COMPSCI 61BL) and COMPSCI 61C and COMPSCI 70
+    verification: unverified
+
+  - code: COMPSCI 168
+    title: Introduction to the Internet - Architecture and Protocols
+    units: 4
+    level: upper
+    description: >-
+      How the Internet works: routing, transport protocols, congestion control, DNS, the web,
+      and datacenter networking.
+    prerequisites: (COMPSCI 61B or COMPSCI 61BL) and COMPSCI 61C
+    verification: unverified
+
+  - code: COMPSCI 169A
+    title: Introduction to Software Engineering
+    units: 4
+    level: upper
+    description: >-
+      Agile software development in teams: requirements, testing, design patterns, SaaS
+      architecture, and deployment.
+    prerequisites: (COMPSCI 61B or COMPSCI 61BL) and COMPSCI 61C
+    verification: unverified
+
+  - code: COMPSCI 170
+    title: Efficient Algorithms and Intractable Problems
+    units: 4
+    level: upper
+    description: >-
+      Algorithm design and analysis: divide and conquer, graph algorithms, greedy, dynamic
+      programming, linear programming, NP-completeness, and approximation.
+    prerequisites: (COMPSCI 61B or COMPSCI 61BL) and COMPSCI 70
+    verification: unverified
+
+  - code: COMPSCI 186
+    title: Introduction to Database Systems
+    units: 4
+    level: upper
+    description: >-
+      How database systems work: storage, indexing, query processing and optimization,
+      transactions, recovery, SQL, and data modeling.
+    prerequisites: (COMPSCI 61B or COMPSCI 61BL) and COMPSCI 61C
+    prerequisites_note: COMPSCI 70 is often recommended.
+    verification: unverified
+
+  - code: COMPSCI 188
+    title: Introduction to Artificial Intelligence
+    units: 4
+    level: upper
+    description: >-
+      Search, constraint satisfaction, game playing, Markov decision processes, reinforcement
+      learning, Bayes nets, and introductory machine learning.
+    prerequisites: COMPSCI 61A and (COMPSCI 61B or COMPSCI 61BL) and COMPSCI 70
+    verification: unverified
+
+  - code: COMPSCI 189
+    title: Introduction to Machine Learning
+    units: 4
+    level: upper
+    description: >-
+      Theoretical and practical machine learning: classification, regression, optimization,
+      kernels, neural networks, and dimensionality reduction.
+    prerequisites: MATH 53 and (MATH 54 or (EECS 16A and EECS 16B)) and (COMPSCI 70 or STAT 134)
+    verification: unverified

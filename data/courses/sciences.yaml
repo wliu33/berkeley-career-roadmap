@@ -1,0 +1,148 @@
+department: Chemistry / Biology / Physics / Health sciences
+catalog_year: "2025-26"
+courses:
+  - code: CHEM 1A
+    title: General Chemistry
+    units: 3
+    level: lower
+    description: Atomic structure, bonding, stoichiometry, thermochemistry, and equilibrium.
+    prerequisites: null
+    prerequisites_note: High school chemistry and math readiness expected; lab is CHEM 1AL.
+    verification: unverified
+
+  - code: CHEM 1AL
+    title: General Chemistry Laboratory
+    units: 1
+    level: lower
+    description: Laboratory companion to CHEM 1A.
+    prerequisites: CHEM 1A*
+    verification: unverified
+
+  - code: CHEM 1B
+    title: General Chemistry
+    units: 4
+    level: lower
+    description: Kinetics, thermodynamics, electrochemistry, and chemical equilibrium continued.
+    prerequisites: CHEM 1A and CHEM 1AL
+    verification: unverified
+
+  - code: CHEM 3A
+    title: Chemical Structure and Reactivity (Organic Chemistry I)
+    units: 3
+    level: lower
+    description: Structure, stereochemistry, and reactions of organic molecules. Lab is CHEM 3AL.
+    prerequisites: CHEM 1A and CHEM 1AL
+    verification: unverified
+
+  - code: CHEM 3AL
+    title: Organic Chemistry Laboratory
+    units: 2
+    level: lower
+    description: Laboratory companion to CHEM 3A.
+    prerequisites: CHEM 3A*
+    verification: unverified
+
+  - code: CHEM 3B
+    title: Chemical Structure and Reactivity (Organic Chemistry II)
+    units: 3
+    level: lower
+    description: Continuation of organic chemistry, including biomolecules and spectroscopy. Lab is CHEM 3BL.
+    prerequisites: CHEM 3A and CHEM 3AL
+    verification: unverified
+
+  - code: CHEM 3BL
+    title: Organic Chemistry Laboratory
+    units: 2
+    level: lower
+    description: Laboratory companion to CHEM 3B.
+    prerequisites: CHEM 3B*
+    verification: unverified
+
+  - code: BIOLOGY 1A
+    title: General Biology Lecture
+    units: 3
+    level: lower
+    description: Cell and molecular biology, genetics, and physiology foundations. Lab is BIOLOGY 1AL.
+    prerequisites: CHEM 3A*
+    verification: unverified
+
+  - code: BIOLOGY 1AL
+    title: General Biology Laboratory
+    units: 2
+    level: lower
+    description: Laboratory companion to BIOLOGY 1A.
+    prerequisites: BIOLOGY 1A*
+    verification: unverified
+
+  - code: BIOLOGY 1B
+    title: General Biology
+    units: 4
+    level: lower
+    description: Evolution, ecology, plant biology, and organismal diversity.
+    prerequisites: null
+    verification: unverified
+
+  - code: PHYSICS 8A
+    title: Introductory Physics
+    units: 4
+    level: lower
+    description: Mechanics and waves for life-science students.
+    prerequisites: MATH 1A or MATH 10A or MATH 16A
+    verification: unverified
+
+  - code: PHYSICS 8B
+    title: Introductory Physics
+    units: 4
+    level: lower
+    description: Electricity, magnetism, optics, and modern physics for life-science students.
+    prerequisites: PHYSICS 8A
+    verification: unverified
+
+  - code: MCELLBI 102
+    title: Survey of the Principles of Biochemistry and Molecular Biology
+    units: 4
+    level: upper
+    description: Biochemistry and molecular biology of the cell; a common pre-health biochemistry course.
+    prerequisites: BIOLOGY 1A and CHEM 3B
+    verification: unverified
+
+  - code: INTEGBI 131
+    title: General Human Anatomy
+    units: 3
+    level: upper
+    description: Structure of the human body by organ system. Lab is INTEGBI 131L.
+    prerequisites: null
+    prerequisites_note: BIOLOGY 1A or 1B is commonly recommended.
+    verification: unverified
+
+  - code: INTEGBI 132
+    title: Survey of Human Physiology
+    units: 4
+    level: upper
+    description: Function of human organ systems and homeostasis.
+    prerequisites: BIOLOGY 1A
+    verification: unverified
+
+  - code: PSYCH 1
+    title: General Psychology
+    units: 3
+    level: lower
+    description: "Survey of psychological science: brain, cognition, development, and social behavior."
+    prerequisites: null
+    verification: unverified
+
+  - code: NUSCTX 10
+    title: Introduction to Human Nutrition
+    units: 3
+    level: lower
+    description: Nutrients, diet, and health across the lifespan.
+    prerequisites: null
+    verification: unverified
+
+  - code: PUBHLTH 142
+    title: Introduction to Probability and Statistics in Biology and Public Health
+    units: 4
+    level: upper
+    description: Biostatistics with public-health applications.
+    prerequisites: MATH 1A or MATH 10A or MATH 16A
+    verification: unverified

@@ -1,0 +1,292 @@
+# Career → major/course mappings. Every relationship carries a `why`.
+# pathway:
+#   direct          - one or more Berkeley majors prepare you directly
+#   pre-professional - requires a graduate/professional degree; Berkeley has no direct major
+# Course roles: core (most important for the career), recommended, elective.
+careers:
+  - id: data-engineer
+    name: Data Engineer
+    aliases: [data engineering, analytics engineer, etl developer, big data engineer, data platform engineer]
+    pathway: direct
+    summary: >-
+      Builds and maintains the pipelines, warehouses, and data systems that analysts and ML
+      teams depend on. Needs strong programming, databases, and systems fundamentals.
+    majors:
+      - id: data-science-ba
+        fit: primary
+        why: Covers the data lifecycle (DATA C100) and offers DATA 101 (Data Engineering) directly.
+      - id: computer-science-ba
+        fit: primary
+        why: Provides the systems depth (COMPSCI 61C, 162, 186) used to build reliable data infrastructure.
+      - id: eecs-bs
+        fit: secondary
+        why: Same CS core as the CS BA within the College of Engineering.
+    courses:
+      - {code: DATA C8, role: core, why: "First exposure to working with real datasets in Python."}
+      - {code: COMPSCI 61A, role: core, why: "Programming foundations used in every pipeline."}
+      - {code: COMPSCI 61B, role: core, why: "Data structures and algorithms underpin efficient data processing."}
+      - {code: COMPSCI 61C, role: core, why: "Memory, caching, and parallelism explain pipeline performance."}
+      - {code: DATA C100, role: core, why: "Data cleaning, SQL, and pandas — daily data-engineering tools."}
+      - {code: COMPSCI 186, role: core, why: "Database internals, query optimization, and transactions."}
+      - {code: DATA 101, role: core, why: "Dedicated data engineering course (pipelines, data models, scale)."}
+      - {code: COMPSCI 70, role: recommended, why: "Discrete math and probability for reasoning about systems."}
+      - {code: COMPSCI 162, role: recommended, why: "Operating systems and distributed-systems concepts behind data platforms."}
+      - {code: COMPSCI 168, role: elective, why: "Networking fundamentals for distributed data systems."}
+      - {code: COMPSCI 170, role: elective, why: "Algorithmic thinking for large-scale processing."}
+      - {code: DATA C104, role: elective, why: "Ethics and governance of data you will be responsible for."}
+
+  - id: software-engineer
+    name: Software Engineer
+    aliases: [software developer, swe, developer, programmer, backend engineer, full stack engineer, web developer]
+    pathway: direct
+    summary: >-
+      Designs, builds, and maintains software systems. Needs programming, data structures,
+      algorithms, and systems knowledge plus team software-engineering practice.
+    majors:
+      - id: computer-science-ba
+        fit: primary
+        why: The standard preparation; covers programming, algorithms, and systems.
+      - id: eecs-bs
+        fit: primary
+        why: Same CS core with added hardware/EE breadth.
+      - id: data-science-ba
+        fit: secondary
+        why: Shares 61A/61B; add CS systems electives for SWE roles.
+    courses:
+      - {code: COMPSCI 61A, role: core, why: "Programming abstractions and problem solving."}
+      - {code: COMPSCI 61B, role: core, why: "Data structures — the heart of technical interviews and real code."}
+      - {code: COMPSCI 61C, role: core, why: "How code runs on hardware; C and performance."}
+      - {code: COMPSCI 70, role: core, why: "Proof and probability foundations for algorithms."}
+      - {code: COMPSCI 170, role: core, why: "Algorithm design and complexity."}
+      - {code: COMPSCI 169A, role: core, why: "Team-based software engineering practices."}
+      - {code: COMPSCI 162, role: recommended, why: "Operating systems, concurrency, and systems programming."}
+      - {code: COMPSCI 186, role: recommended, why: "Most applications sit on top of a database."}
+      - {code: COMPSCI 161, role: elective, why: "Writing secure software."}
+      - {code: COMPSCI 168, role: elective, why: "How networked applications communicate."}
+      - {code: COMPSCI 160, role: elective, why: "Building usable user-facing applications."}
+
+  - id: data-scientist
+    name: Data Scientist
+    aliases: [data science, data analyst, analytics, quantitative analyst, research data scientist]
+    pathway: direct
+    summary: >-
+      Uses statistics, programming, and domain knowledge to answer questions and build
+      predictive models from data.
+    majors:
+      - id: data-science-ba
+        fit: primary
+        why: Purpose-built for this career, combining computation, inference, and domain emphasis.
+      - id: statistics-ba
+        fit: primary
+        why: Deep statistical inference and modeling.
+      - id: computer-science-ba
+        fit: secondary
+        why: Strong for ML-heavy data science roles when paired with statistics coursework.
+    courses:
+      - {code: DATA C8, role: core, why: "Foundations of data analysis and inference."}
+      - {code: COMPSCI 61A, role: core, why: "Programming foundations."}
+      - {code: MATH 54, role: core, why: "Linear algebra underlies regression and ML."}
+      - {code: DATA C100, role: core, why: "The full data science lifecycle in Python."}
+      - {code: DATA C140, role: core, why: "Probability for modeling uncertainty."}
+      - {code: DATA C102, role: core, why: "Inference and decision-making with data."}
+      - {code: STAT 135, role: recommended, why: "Classical statistical inference."}
+      - {code: COMPSCI 189, role: recommended, why: "Machine learning theory and practice."}
+      - {code: STAT 133, role: elective, why: "Computing with data in R."}
+      - {code: DATA 144, role: elective, why: "Applied data mining."}
+      - {code: DATA C104, role: elective, why: "Ethical and social context of data work."}
+
+  - id: machine-learning-engineer
+    name: Machine Learning Engineer
+    aliases: [ml engineer, mle, ai engineer, deep learning engineer, applied scientist]
+    pathway: direct
+    summary: >-
+      Builds and deploys machine learning systems in production. Needs ML theory, strong math,
+      and software engineering.
+    majors:
+      - id: computer-science-ba
+        fit: primary
+        why: Offers COMPSCI 188/189 plus the systems skills to deploy models.
+      - id: data-science-ba
+        fit: primary
+        why: Strong modeling and data foundation.
+      - id: statistics-ba
+        fit: secondary
+        why: Rigorous statistical learning foundation.
+    courses:
+      - {code: COMPSCI 61A, role: core, why: "Programming foundations."}
+      - {code: COMPSCI 61B, role: core, why: "Data structures for efficient ML code."}
+      - {code: COMPSCI 70, role: core, why: "Probability and proofs used throughout ML."}
+      - {code: MATH 53, role: core, why: "Multivariable calculus for optimization and gradients."}
+      - {code: MATH 54, role: core, why: "Linear algebra — the language of ML."}
+      - {code: COMPSCI 189, role: core, why: "Core machine learning course."}
+      - {code: COMPSCI 188, role: recommended, why: "Broad AI foundations including RL and probabilistic reasoning."}
+      - {code: DATA C100, role: recommended, why: "Practical data handling and modeling."}
+      - {code: COMPSCI 61C, role: recommended, why: "Performance and parallelism for training/inference."}
+      - {code: COMPSCI 170, role: elective, why: "Algorithms and optimization."}
+      - {code: INFO 159, role: elective, why: "Natural language processing."}
+      - {code: COMPSCI 162, role: elective, why: "Systems knowledge for ML infrastructure."}
+
+  - id: product-manager
+    name: Product Manager
+    aliases: [pm, product management, technical product manager, tpm, product owner]
+    pathway: direct
+    summary: >-
+      Decides what to build and why, working across engineering, design, and business. There is
+      no "PM major"; common preparation combines technical literacy with business and design.
+    majors:
+      - id: computer-science-ba
+        fit: secondary
+        why: Technical PM roles favor CS backgrounds.
+      - id: data-science-ba
+        fit: secondary
+        why: Data-driven product decisions and experimentation.
+      - id: business-administration-bs
+        fit: secondary
+        why: Business strategy, marketing, and finance fundamentals.
+      - id: economics-ba
+        fit: secondary
+        why: Market and incentive reasoning.
+    courses:
+      - {code: COMPSCI 61A, role: core, why: "Technical literacy to work with engineers."}
+      - {code: DATA C8, role: core, why: "Data literacy for metrics and experiments."}
+      - {code: UGBA 10, role: core, why: "Business fundamentals."}
+      - {code: COMPSCI 160, role: recommended, why: "User-centered design and prototyping."}
+      - {code: COMPSCI 169A, role: recommended, why: "How software teams plan and ship."}
+      - {code: ECON 1, role: recommended, why: "Markets and pricing intuition."}
+      - {code: DATA C100, role: elective, why: "Deeper analytics skills."}
+      - {code: COMPSCI 61B, role: elective, why: "Stronger technical depth for technical PM roles."}
+
+  - id: financial-analyst
+    name: Financial Analyst
+    aliases: [finance, investment banking analyst, investment analyst, equity research, fp&a analyst, corporate finance]
+    pathway: direct
+    summary: >-
+      Analyzes financial data to support investment and business decisions. Common preparation
+      is Business Administration or Economics with strong quantitative skills.
+    majors:
+      - id: business-administration-bs
+        fit: primary
+        why: Accounting, finance, and corporate strategy coursework.
+      - id: economics-ba
+        fit: primary
+        why: Economic reasoning and econometrics.
+      - id: statistics-ba
+        fit: secondary
+        why: Quantitative modeling for quant-leaning roles.
+    courses:
+      - {code: ECON 1, role: core, why: "Economic foundations."}
+      - {code: MATH 1A, role: core, why: "Calculus used in economics and finance."}
+      - {code: STAT 20, role: core, why: "Statistical reasoning for financial data."}
+      - {code: UGBA 102A, role: core, why: "Reading financial statements."}
+      - {code: UGBA 103, role: core, why: "Valuation and corporate finance."}
+      - {code: ECON 100A, role: recommended, why: "Intermediate microeconomics."}
+      - {code: ECON 140, role: recommended, why: "Econometrics for financial modeling."}
+      - {code: DATA C8, role: elective, why: "Python for financial data analysis."}
+      - {code: UGBA 10, role: elective, why: "Business context."}
+
+  - id: physician
+    name: Physician
+    aliases: [doctor, md, medical doctor, pre-med, premed, surgeon, do]
+    pathway: pre-professional
+    summary: >-
+      Requires medical school (MD/DO) after a bachelor's degree. Berkeley has no pre-med major;
+      students complete medical school prerequisites within any major.
+    majors:
+      - id: molecular-cell-biology-ba
+        fit: secondary
+        why: Overlaps heavily with medical school science prerequisites.
+      - id: integrative-biology-ba
+        fit: secondary
+        why: Human biology and health concentration aligns with medicine.
+      - id: public-health-ba
+        fit: secondary
+        why: Population-health perspective; science prerequisites taken alongside.
+    professional_school:
+      degree: MD or DO (medical school)
+      note: >-
+        Medical schools set their own prerequisites and they vary. Confirm with each school and
+        Berkeley Career Engagement's pre-health advising.
+    courses:
+      - {code: CHEM 1A, role: core, why: "General chemistry prerequisite."}
+      - {code: CHEM 1AL, role: core, why: "General chemistry lab."}
+      - {code: CHEM 3A, role: core, why: "Organic chemistry prerequisite."}
+      - {code: CHEM 3AL, role: core, why: "Organic chemistry lab."}
+      - {code: CHEM 3B, role: core, why: "Second semester of organic chemistry."}
+      - {code: BIOLOGY 1A, role: core, why: "Cell/molecular biology prerequisite."}
+      - {code: BIOLOGY 1AL, role: core, why: "Biology lab."}
+      - {code: BIOLOGY 1B, role: core, why: "Organismal biology prerequisite."}
+      - {code: PHYSICS 8A, role: core, why: "Physics prerequisite."}
+      - {code: PHYSICS 8B, role: core, why: "Second semester of physics."}
+      - {code: MCELLBI 102, role: core, why: "Biochemistry (heavily tested on the MCAT)."}
+      - {code: PSYCH 1, role: recommended, why: "Behavioral science content on the MCAT."}
+      - {code: STAT 2, role: recommended, why: "Statistics is required or recommended by many schools."}
+      - {code: MATH 10A, role: recommended, why: "Calculus/statistics for life sciences."}
+
+  - id: pharmacist
+    name: Pharmacist
+    aliases: [pharmacy, pharmd, pre-pharmacy, prepharmacy]
+    pathway: pre-professional
+    summary: >-
+      Requires a PharmD from a pharmacy school. Berkeley has no pharmacy major; students
+      complete pharmacy school prerequisites within a related major.
+    majors:
+      - id: molecular-cell-biology-ba
+        fit: secondary
+        why: Biochemistry and molecular biology overlap with PharmD prerequisites.
+      - id: integrative-biology-ba
+        fit: secondary
+        why: Anatomy and physiology coursework.
+    professional_school:
+      degree: PharmD (pharmacy school)
+      note: Prerequisites vary by pharmacy school; many also require microbiology, economics, and speech/communication.
+    courses:
+      - {code: CHEM 1A, role: core, why: "General chemistry prerequisite."}
+      - {code: CHEM 1AL, role: core, why: "General chemistry lab."}
+      - {code: CHEM 1B, role: core, why: "Second semester of general chemistry (often required)."}
+      - {code: CHEM 3A, role: core, why: "Organic chemistry prerequisite."}
+      - {code: CHEM 3AL, role: core, why: "Organic chemistry lab."}
+      - {code: CHEM 3B, role: core, why: "Second semester of organic chemistry."}
+      - {code: CHEM 3BL, role: core, why: "Second organic lab (required by some schools)."}
+      - {code: BIOLOGY 1A, role: core, why: "Cell biology prerequisite."}
+      - {code: BIOLOGY 1AL, role: core, why: "Biology lab."}
+      - {code: BIOLOGY 1B, role: core, why: "Organismal biology."}
+      - {code: PHYSICS 8A, role: recommended, why: "Physics is required by many PharmD programs."}
+      - {code: INTEGBI 131, role: recommended, why: "Human anatomy."}
+      - {code: INTEGBI 132, role: recommended, why: "Human physiology."}
+      - {code: MCELLBI 102, role: recommended, why: "Biochemistry."}
+      - {code: MATH 1A, role: recommended, why: "Calculus requirement at many schools."}
+      - {code: STAT 2, role: recommended, why: "Statistics requirement at many schools."}
+      - {code: ECON 1, role: elective, why: "Some schools require economics."}
+
+  - id: nurse
+    name: Nurse
+    aliases: [nursing, rn, registered nurse, nurse practitioner, np, bsn, pre-nursing]
+    pathway: pre-professional
+    summary: >-
+      Berkeley does not offer an undergraduate nursing degree. Common routes are an
+      Entry-Level Master's in Nursing (ELMSN) or accelerated BSN after a Berkeley bachelor's.
+    majors:
+      - id: integrative-biology-ba
+        fit: secondary
+        why: Human anatomy and physiology coursework required by nursing programs.
+      - id: public-health-ba
+        fit: secondary
+        why: Health systems and population-health perspective.
+      - id: molecular-cell-biology-ba
+        fit: secondary
+        why: Biology and chemistry foundation.
+    professional_school:
+      degree: ELMSN / accelerated BSN (nursing school)
+      note: >-
+        Nursing programs commonly require anatomy, physiology, microbiology (with lab),
+        chemistry, statistics, psychology, and nutrition. Microbiology options at Berkeley are
+        not yet in this database — check with a pre-health advisor.
+    courses:
+      - {code: CHEM 1A, role: core, why: "Chemistry prerequisite."}
+      - {code: BIOLOGY 1A, role: core, why: "Biology foundation."}
+      - {code: INTEGBI 131, role: core, why: "Human anatomy (commonly required)."}
+      - {code: INTEGBI 132, role: core, why: "Human physiology (commonly required)."}
+      - {code: STAT 2, role: core, why: "Statistics (commonly required)."}
+      - {code: PSYCH 1, role: core, why: "Psychology (commonly required)."}
+      - {code: NUSCTX 10, role: recommended, why: "Nutrition (required by many programs)."}
+      - {code: PUBHLTH 142, role: elective, why: "Biostatistics with a health focus."}

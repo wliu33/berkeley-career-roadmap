@@ -1,0 +1,67 @@
+department: Economics / Business (ECON, UGBA, INFO)
+catalog_year: "2025-26"
+courses:
+  - code: ECON 1
+    title: Introduction to Economics
+    units: 4
+    level: lower
+    description: "Micro- and macroeconomic principles: markets, incentives, growth, and policy."
+    prerequisites: null
+    verification: unverified
+
+  - code: ECON 100A
+    title: Microeconomics
+    units: 4
+    level: upper
+    description: Intermediate consumer and producer theory, markets, and welfare.
+    prerequisites: ECON 1 and (MATH 1A or MATH 16A)
+    verification: unverified
+
+  - code: ECON 100B
+    title: Macroeconomics
+    units: 4
+    level: upper
+    description: "Intermediate macroeconomics: growth, business cycles, and monetary/fiscal policy."
+    prerequisites: ECON 100A
+    verification: unverified
+
+  - code: ECON 140
+    title: Economic Statistics and Econometrics
+    units: 4
+    level: upper
+    description: Regression analysis and causal inference for economic data.
+    prerequisites: ECON 1 and (STAT 20 or STAT 2 or DATA C8) and (MATH 1A or MATH 16A)
+    verification: unverified
+
+  - code: UGBA 10
+    title: Principles of Business
+    units: 3
+    level: lower
+    description: "Survey of how businesses operate: strategy, marketing, finance, and leadership."
+    prerequisites: null
+    verification: unverified
+
+  - code: UGBA 102A
+    title: Introduction to Financial Accounting
+    units: 3
+    level: upper
+    description: Financial statements, accounting principles, and how to read a company's books.
+    prerequisites: null
+    verification: unverified
+
+  - code: UGBA 103
+    title: Introduction to Finance
+    units: 4
+    level: upper
+    description: Time value of money, valuation, risk and return, and corporate financial decisions.
+    prerequisites: ECON 1 and (STAT 20 or STAT 2 or DATA C8)
+    prerequisites_note: Haas generally restricts enrollment priority to declared business majors; check seat availability.
+    verification: unverified
+
+  - code: INFO 159
+    title: Natural Language Processing
+    units: 4
+    level: upper
+    description: Methods for processing and understanding human language text.
+    prerequisites: (COMPSCI 61B or COMPSCI 61BL) and (COMPSCI 70 or STAT 134 or DATA C140)
+    verification: unverified
