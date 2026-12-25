@@ -28,6 +28,8 @@ header { padding: 28px 32px 8px; max-width: 1400px; margin: 0 auto; }
 .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; color: var(--muted); font-weight: 600; }
 h1 { margin: 4px 0 6px; font-size: 34px; letter-spacing: -.02em; }
 h1 .accent { color: var(--gold); }
+.back { display: inline-block; margin-bottom: 14px; font-weight: 600; text-decoration: none; }
+.back:hover { text-decoration: underline; }
 .summary { max-width: 860px; color: var(--muted); margin: 0 0 12px; }
 .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--rec-bg); color: var(--rec-ink); margin-right: 6px; }
 .pill.gold { background: var(--gold); color: #1a1a1a; }
@@ -52,7 +54,7 @@ main { max-width: 1400px; margin: 0 auto; padding: 0 32px 40px; }
 #canvas { position: relative; transform-origin: 0 0; }
 #edges { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
 .colhead { position: absolute; top: 16px; height: 28px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .08em; display: flex; align-items: center; justify-content: center; }
-.node { position: absolute; width: 230px; height: 64px; border-radius: 12px; padding: 9px 12px; cursor: pointer; transition: opacity .15s, transform .15s, box-shadow .15s; box-shadow: var(--shadow); border: 2px solid transparent; }
+.node { position: absolute; width: 230px; height: 78px; border-radius: 12px; padding: 9px 12px; cursor: pointer; transition: opacity .15s, transform .15s, box-shadow .15s; box-shadow: var(--shadow); border: 2px solid transparent; }
 .node:hover { transform: translateY(-2px); }
 .node .code { font-weight: 700; font-size: 14px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
 .node .role { font-size: 10px; letter-spacing: .06em; opacity: .85; font-weight: 600; }
@@ -89,6 +91,7 @@ footer { color: var(--muted); font-size: 12px; max-width: 1400px; margin: 0 auto
 </head>
 <body>
 <header>
+  __BACK_LINK__
   <div class="eyebrow">UC Berkeley Career Roadmap · Catalog <span id="year"></span></div>
   <h1 id="career"></h1>
   <p class="summary" id="summary"></p>
@@ -172,7 +175,7 @@ $("#alts tbody").innerHTML = DATA.alternatives.length
   : `<tr><td colspan="3">No alternative prerequisites in this roadmap.</td></tr>`;
 
 // ---------- layout ----------
-const NODE_W = 230, NODE_H = 64, GAP_X = 90, GAP_Y = 20, TOP = 64, LEFT = 24;
+const NODE_W = 230, NODE_H = 78, GAP_X = 90, GAP_Y = 20, TOP = 64, LEFT = 24;
 let view = "stage", zoom = 1, showElectives = true, selected = null;
 const canvas = $("#canvas"), svg = $("#edges");
 const nodes = {};
@@ -270,9 +273,9 @@ function openDetail(code) {
       ? `<ul>${disc.posts.map((p) => `<li><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a> <span class="meta">(${esc(p.created)} · ${p.score} pts · ${p.num_comments} comments)</span></li>`).join("")}</ul>
          <div class="meta">Source: ${esc(disc.source)}, fetched ${esc(disc.fetched_at || "")}.</div>
          ${disc.themes && Object.keys(disc.themes).length ? `<div class="meta">Common themes (posts mentioning, of ${disc.sample_size}): ${Object.entries(disc.themes).map(([k, v]) => `${esc(k)} ${v}`).join(" · ")}</div>` : ""}`
-      : `<p class="meta">No discussions fetched${r.note ? " — " + esc(r.note) : ""}. Use the search link below.</p>`;
+      : `<p class="meta">No discussions fetched${r.note ? ": " + esc(r.note) : ""}. Use the search link below.</p>`;
     const profs = r.instructors && r.instructors.length
-      ? `<ul>${r.instructors.map((i) => `<li>${esc(i.name)} (${esc(i.term)}) — <a href="${esc(i.rmp_url)}" target="_blank" rel="noopener">Rate My Professors search ↗</a></li>`).join("")}</ul>`
+      ? `<ul>${r.instructors.map((i) => `<li>${esc(i.name)} (${esc(i.term)}) <a href="${esc(i.rmp_url)}" target="_blank" rel="noopener">Rate My Professors search ↗</a></li>`).join("")}</ul>`
       : `<p class="meta">Instructors change each term. Find them on the <a href="${esc(r.class_schedule_url)}" target="_blank" rel="noopener">Berkeley class schedule ↗</a>, then search <a href="${esc(r.rmp_school_url)}" target="_blank" rel="noopener">Rate My Professors ↗</a>.</p>`;
     reviews = `<h4>Student discussions</h4>${posts}
       <p><a href="${esc(r.reddit_search_url)}" target="_blank" rel="noopener">Search r/berkeley for ${esc(code)} ↗</a> · <a href="${esc(r.berkeleytime_url)}" target="_blank" rel="noopener">Grade distributions (Berkeleytime) ↗</a></p>
@@ -284,7 +287,7 @@ function openDetail(code) {
     <h2>${esc(c.code)}</h2>
     <div style="font-weight:600">${esc(c.title)}</div>
     <div style="margin:8px 0"><span class="pill">${esc(c.role)}</span><span class="pill">${c.units ?? "?"} units</span>
-      <span class="pill ${c.verification === "verified" ? "badge-ok" : "badge-unv"}">${c.verification === "verified" ? "✓ verified" : "unverified — check catalog"}</span></div>
+      <span class="pill ${c.verification === "verified" ? "badge-ok" : "badge-unv"}">${c.verification === "verified" ? "✓ verified" : "unverified, check catalog"}</span></div>
     <p>${esc(c.description)}</p>
     <h4>Why it matters for ${esc(DATA.career.name)}</h4><p>${esc(c.why)}</p>
     ${c.majors.length ? `<h4>Major requirements</h4><ul>${c.majors.map((m) => `<li>${esc(m.major)}: ${esc(m.requirement)} ${m.required ? "(required)" : "(one of several options)"}</li>`).join("")}</ul>` : ""}
@@ -292,7 +295,7 @@ function openDetail(code) {
     ${c.prereq_note ? `<p class="meta">${esc(c.prereq_note)}</p>` : ""}
     <h4>In this plan, take first</h4>${chipList(c.chosen_prereqs)}
     ${c.concurrent_prereqs.length ? `<h4>Can take at the same time</h4>${chipList(c.concurrent_prereqs)}` : ""}
-    ${c.external_prereqs.length ? `<h4>Not in database — verify</h4>${chipList(c.external_prereqs)}` : ""}
+    ${c.external_prereqs.length ? `<h4>Not in database, check manually</h4>${chipList(c.external_prereqs)}` : ""}
     <h4>Unlocks</h4>${chipList(c.unlocks)}
     ${c.cross_listed.length ? `<h4>Cross-listed as</h4><p>${c.cross_listed.map(esc).join(", ")}</p>` : ""}
     ${reviews}

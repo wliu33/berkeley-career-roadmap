@@ -37,10 +37,11 @@ courses:
     prerequisites_note: ENGIN 7 is also accepted in place of COMPSCI 61A/C88C in some terms; the linear algebra requirement may be satisfied concurrently.
     verification: unverified
 
-  - code: DATA 101
+  - code: DATA C101
     title: Data Engineering
     units: 4
     level: upper
+    cross_listed: [COMPSCI C187, INFO 258]
     description: >-
       Designing and operating data systems: relational and non-relational models, data
       preparation and pipelines, transactions, and data at scale.
@@ -78,7 +79,7 @@ courses:
     description: >-
       Probability with a computational emphasis: random variables, distributions, expectation,
       Markov chains, and simulation in Python.
-    prerequisites: DATA C8 and MATH 1B and (MATH 54* or EECS 16A* or MATH 56*)
+    prerequisites: DATA C8 and MATH 52 and (MATH 54* or EECS 16A* or MATH 56*)
     verification: unverified
 
   - code: DATA 144

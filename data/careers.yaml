@@ -1,4 +1,4 @@
-# Career → major/course mappings. Every relationship carries a `why`.
+# Career to major/course mappings. Every relationship carries a `why`.
 # pathway:
 #   direct          - one or more Berkeley majors prepare you directly
 #   pre-professional - requires a graduate/professional degree; Berkeley has no direct major
@@ -14,7 +14,7 @@ careers:
     majors:
       - id: data-science-ba
         fit: primary
-        why: Covers the data lifecycle (DATA C100) and offers DATA 101 (Data Engineering) directly.
+        why: Covers the data lifecycle (DATA C100) and offers DATA C101 (Data Engineering) directly.
       - id: computer-science-ba
         fit: primary
         why: Provides the systems depth (COMPSCI 61C, 162, 186) used to build reliable data infrastructure.
@@ -26,9 +26,9 @@ careers:
       - {code: COMPSCI 61A, role: core, why: "Programming foundations used in every pipeline."}
       - {code: COMPSCI 61B, role: core, why: "Data structures and algorithms underpin efficient data processing."}
       - {code: COMPSCI 61C, role: core, why: "Memory, caching, and parallelism explain pipeline performance."}
-      - {code: DATA C100, role: core, why: "Data cleaning, SQL, and pandas — daily data-engineering tools."}
+      - {code: DATA C100, role: core, why: "Data cleaning, SQL, and pandas, daily data-engineering tools."}
       - {code: COMPSCI 186, role: core, why: "Database internals, query optimization, and transactions."}
-      - {code: DATA 101, role: core, why: "Dedicated data engineering course (pipelines, data models, scale)."}
+      - {code: DATA C101, role: core, why: "Dedicated data engineering course (pipelines, data models, scale)."}
       - {code: COMPSCI 70, role: recommended, why: "Discrete math and probability for reasoning about systems."}
       - {code: COMPSCI 162, role: recommended, why: "Operating systems and distributed-systems concepts behind data platforms."}
       - {code: COMPSCI 168, role: elective, why: "Networking fundamentals for distributed data systems."}
@@ -54,7 +54,7 @@ careers:
         why: Shares 61A/61B; add CS systems electives for SWE roles.
     courses:
       - {code: COMPSCI 61A, role: core, why: "Programming abstractions and problem solving."}
-      - {code: COMPSCI 61B, role: core, why: "Data structures — the heart of technical interviews and real code."}
+      - {code: COMPSCI 61B, role: core, why: "Data structures, the heart of technical interviews and real code."}
       - {code: COMPSCI 61C, role: core, why: "How code runs on hardware; C and performance."}
       - {code: COMPSCI 70, role: core, why: "Proof and probability foundations for algorithms."}
       - {code: COMPSCI 170, role: core, why: "Algorithm design and complexity."}
@@ -117,7 +117,7 @@ careers:
       - {code: COMPSCI 61B, role: core, why: "Data structures for efficient ML code."}
       - {code: COMPSCI 70, role: core, why: "Probability and proofs used throughout ML."}
       - {code: MATH 53, role: core, why: "Multivariable calculus for optimization and gradients."}
-      - {code: MATH 54, role: core, why: "Linear algebra — the language of ML."}
+      - {code: MATH 54, role: core, why: "Linear algebra, the language of ML."}
       - {code: COMPSCI 189, role: core, why: "Core machine learning course."}
       - {code: COMPSCI 188, role: recommended, why: "Broad AI foundations including RL and probabilistic reasoning."}
       - {code: DATA C100, role: recommended, why: "Practical data handling and modeling."}
@@ -175,7 +175,7 @@ careers:
         why: Quantitative modeling for quant-leaning roles.
     courses:
       - {code: ECON 1, role: core, why: "Economic foundations."}
-      - {code: MATH 1A, role: core, why: "Calculus used in economics and finance."}
+      - {code: MATH 51, role: core, why: "Calculus used in economics and finance."}
       - {code: STAT 20, role: core, why: "Statistical reasoning for financial data."}
       - {code: UGBA 102A, role: core, why: "Reading financial statements."}
       - {code: UGBA 103, role: core, why: "Valuation and corporate finance."}
@@ -254,7 +254,7 @@ careers:
       - {code: INTEGBI 131, role: recommended, why: "Human anatomy."}
       - {code: INTEGBI 132, role: recommended, why: "Human physiology."}
       - {code: MCELLBI 102, role: recommended, why: "Biochemistry."}
-      - {code: MATH 1A, role: recommended, why: "Calculus requirement at many schools."}
+      - {code: MATH 51, role: recommended, why: "Calculus requirement at many schools."}
       - {code: STAT 2, role: recommended, why: "Statistics requirement at many schools."}
       - {code: ECON 1, role: elective, why: "Some schools require economics."}
 
@@ -280,7 +280,7 @@ careers:
       note: >-
         Nursing programs commonly require anatomy, physiology, microbiology (with lab),
         chemistry, statistics, psychology, and nutrition. Microbiology options at Berkeley are
-        not yet in this database — check with a pre-health advisor.
+        not yet in this database, check with a pre-health advisor.
     courses:
       - {code: CHEM 1A, role: core, why: "Chemistry prerequisite."}
       - {code: BIOLOGY 1A, role: core, why: "Biology foundation."}

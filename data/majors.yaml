@@ -11,9 +11,9 @@ majors:
       - label: Foundations of Data Science
         one_of: [DATA C8]
       - label: Calculus I
-        one_of: [MATH 1A]
+        one_of: [MATH 51]
       - label: Calculus II
-        one_of: [MATH 1B]
+        one_of: [MATH 52]
       - label: Program structures
         one_of: [COMPSCI 61A, DATA C88C]
       - label: Data structures
@@ -48,9 +48,9 @@ majors:
       - label: Discrete math and probability
         one_of: [COMPSCI 70]
       - label: Calculus I
-        one_of: [MATH 1A]
+        one_of: [MATH 51]
       - label: Calculus II
-        one_of: [MATH 1B]
+        one_of: [MATH 52]
       - label: Linear algebra
         one_of: [MATH 54, MATH 56, [EECS 16A, EECS 16B]]
     notes: >-
@@ -76,7 +76,7 @@ majors:
       - label: Designing Information Devices and Systems II
         one_of: [EECS 16B]
       - label: Calculus
-        one_of: [[MATH 1A, MATH 1B]]
+        one_of: [[MATH 51, MATH 52]]
     notes: Admission is through the College of Engineering. Also requires physics and engineering breadth.
 
   - id: statistics-ba
@@ -85,7 +85,7 @@ majors:
     verification: unverified
     requirements:
       - label: Calculus
-        one_of: [[MATH 1A, MATH 1B]]
+        one_of: [[MATH 51, MATH 52]]
       - label: Multivariable calculus
         one_of: [MATH 53]
       - label: Linear algebra
@@ -108,7 +108,7 @@ majors:
       - label: Introductory economics
         one_of: [ECON 1]
       - label: Calculus
-        one_of: [MATH 1A, MATH 16A]
+        one_of: [MATH 51, MATH 16A]
       - label: Statistics
         one_of: [STAT 20, STAT 2, DATA C8]
       - label: Intermediate microeconomics
@@ -129,7 +129,7 @@ majors:
       - label: Economics
         one_of: [ECON 1]
       - label: Calculus
-        one_of: [MATH 1A, MATH 16A]
+        one_of: [MATH 51, MATH 16A]
       - label: Statistics
         one_of: [STAT 20, STAT 2, DATA C8]
     notes: Admission to Haas is competitive (continuing-student or direct-admit pathways). Core includes UGBA 102A and UGBA 103.
@@ -148,7 +148,7 @@ majors:
       - label: Physics
         one_of: [[PHYSICS 8A, PHYSICS 8B]]
       - label: Mathematics
-        one_of: [MATH 10A, MATH 1A]
+        one_of: [MATH 10A, MATH 51]
       - label: Biochemistry
         one_of: [MCELLBI 102]
     notes: Upper division depends on emphasis (e.g. Biochemistry, Neurobiology, Immunology).
@@ -165,7 +165,7 @@ majors:
       - label: General biology
         one_of: [[BIOLOGY 1A, BIOLOGY 1AL, BIOLOGY 1B]]
       - label: Mathematics
-        one_of: [MATH 10A, MATH 1A]
+        one_of: [MATH 10A, MATH 51]
       - label: Human anatomy / physiology (common upper-division picks)
         one_of: [INTEGBI 131, INTEGBI 132]
     notes: Upper division depends on the chosen concentration (e.g. Human Biology & Health).
@@ -178,7 +178,7 @@ majors:
       - label: Biology
         one_of: [BIOLOGY 1B]
       - label: Calculus
-        one_of: [MATH 10A, MATH 1A, MATH 16A]
+        one_of: [MATH 10A, MATH 51, MATH 16A]
       - label: Biostatistics
         one_of: [PUBHLTH 142]
       - label: Psychology / social science

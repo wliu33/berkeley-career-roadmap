@@ -48,7 +48,7 @@ def render_svg(rm: Roadmap, path: Path) -> Path:
         '<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">'
         '<path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/></marker></defs>',
         f'<rect width="{width}" height="{height}" fill="#FAFAF7"/>',
-        f'<text x="30" y="40" font-size="24" font-weight="700" fill="#003262">{html.escape(rm.career.name)} — UC Berkeley Roadmap</text>',
+        f'<text x="30" y="40" font-size="24" font-weight="700" fill="#003262">{html.escape(rm.career.name)}: UC Berkeley Roadmap</text>',
         f'<text x="30" y="64" font-size="13" fill="#4B5563">Catalog {rm.catalog_year} · arrows point from prerequisite to course · '
         'dashed arrow = may be taken concurrently · verify with the official catalog</text>',
     ]
@@ -75,7 +75,7 @@ def render_svg(rm: Roadmap, path: Path) -> Path:
         st = ROLE_STYLE[rc.role]
         dash = f' stroke-dasharray="{st["dash"]}"' if st["dash"] else ""
         title = rc.course.title if len(rc.course.title) <= 32 else rc.course.title[:30] + "…"
-        out.append(f'<g><title>{html.escape(code)}: {html.escape(rc.course.title)} — {html.escape(rc.why)}</title>')
+        out.append(f'<g><title>{html.escape(code)}: {html.escape(rc.course.title)}: {html.escape(rc.why)}</title>')
         out.append(f'<rect x="{x}" y="{y}" width="{col_w}" height="{node_h}" rx="10" fill="{st["fill"]}" '
                    f'stroke="{st["stroke"]}" stroke-width="{st["width"]}"{dash}/>')
         out.append(f'<text x="{x + 12}" y="{y + 23}" font-size="14" font-weight="700" fill="{st["text"]}">{html.escape(code)}</text>')
@@ -99,7 +99,7 @@ def render_dot(rm: Roadmap, path: Path) -> tuple[Path, list[Path]]:
     lines = ["digraph roadmap {", '  rankdir=LR; nodesep=0.35; ranksep=0.9;',
              '  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];',
              '  edge [color="#9CA3AF", arrowsize=0.7];',
-             f'  label="{rm.career.name} — UC Berkeley roadmap (catalog {rm.catalog_year})"; labelloc=t; fontsize=18;']
+             f'  label="{rm.career.name}: UC Berkeley roadmap (catalog {rm.catalog_year})"; labelloc=t; fontsize=18;']
     for i, s in enumerate(STAGES):
         members = [c for c in rm.order if rm.courses[c].stage == s]
         if not members:

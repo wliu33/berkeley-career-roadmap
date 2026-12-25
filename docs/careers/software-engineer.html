@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software Engineer Roadmap</title>
+<style>
+:root {
+  --bg: #f7f7f4; --panel: #ffffff; --ink: #14213d; --muted: #5b6475; --line: #d9dce3;
+  --blue: #003262; --gold: #FDB515; --teal: #3B7EA1; --violet: #7C3AED; --gray: #9CA3AF;
+  --s0: #10B981; --s1: #3B7EA1; --s2: #F59E0B; --s3: #DC2626;
+  --core-bg: #003262; --core-ink: #fff; --rec-bg: #E6F0F7; --rec-ink: #0b2540;
+  --pre-bg: #F3F4F6; --pre-ink: #1f2937; --el-bg: #ffffff; --el-ink: #3b0764;
+  --warn-bg: #FFF7E0; --warn-ink: #7a5300; --shadow: 0 1px 3px rgba(0,0,0,.08), 0 6px 18px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1420; --panel: #161d2c; --ink: #e8ecf4; --muted: #9aa4b8; --line: #2a3448;
+    --rec-bg: #18324a; --rec-ink: #dbeafe; --pre-bg: #222a3a; --pre-ink: #d1d5db;
+    --el-bg: #1b1730; --el-ink: #ddd6fe; --core-bg: #0b3d75; --warn-bg: #3a2e0c; --warn-ink: #fcd98a;
+    --shadow: 0 1px 3px rgba(0,0,0,.4);
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.5 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
+a { color: var(--teal); }
+header { padding: 28px 32px 8px; max-width: 1400px; margin: 0 auto; }
+.eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; color: var(--muted); font-weight: 600; }
+h1 { margin: 4px 0 6px; font-size: 34px; letter-spacing: -.02em; }
+h1 .accent { color: var(--gold); }
+.back { display: inline-block; margin-bottom: 14px; font-weight: 600; text-decoration: none; }
+.back:hover { text-decoration: underline; }
+.summary { max-width: 860px; color: var(--muted); margin: 0 0 12px; }
+.pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--rec-bg); color: var(--rec-ink); margin-right: 6px; }
+.pill.gold { background: var(--gold); color: #1a1a1a; }
+main { max-width: 1400px; margin: 0 auto; padding: 0 32px 40px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin: 16px 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); }
+.card h3 { margin: 0 0 4px; font-size: 15px; }
+.card .meta { font-size: 12px; color: var(--muted); }
+.meter { height: 6px; background: var(--line); border-radius: 4px; overflow: hidden; margin: 8px 0 4px; }
+.meter > span { display: block; height: 100%; background: var(--s0); }
+.warn { background: var(--warn-bg); color: var(--warn-ink); border-radius: 12px; padding: 10px 14px; margin: 12px 0; font-size: 13px; }
+.warn ul { margin: 4px 0 0 18px; padding: 0; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 18px 0 10px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); }
+.seg button { border: 0; background: transparent; color: var(--ink); padding: 7px 14px; cursor: pointer; font: inherit; }
+.seg button.on { background: var(--blue); color: #fff; }
+.toolbar input[type=search] { padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ink); min-width: 200px; font: inherit; }
+.toolbar label { color: var(--muted); font-size: 13px; display: inline-flex; gap: 6px; align-items: center; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin-left: auto; }
+.legend i { display: inline-block; width: 18px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; }
+#viewport { position: relative; overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); height: 70vh; min-height: 420px; }
+#canvas { position: relative; transform-origin: 0 0; }
+#edges { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.colhead { position: absolute; top: 16px; height: 28px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .08em; display: flex; align-items: center; justify-content: center; }
+.node { position: absolute; width: 230px; height: 78px; border-radius: 12px; padding: 9px 12px; cursor: pointer; transition: opacity .15s, transform .15s, box-shadow .15s; box-shadow: var(--shadow); border: 2px solid transparent; }
+.node:hover { transform: translateY(-2px); }
+.node .code { font-weight: 700; font-size: 14px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.node .role { font-size: 10px; letter-spacing: .06em; opacity: .85; font-weight: 600; }
+.node .title { font-size: 11.5px; opacity: .9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.node .unv { font-size: 10px; opacity: .7; }
+.node.core { background: var(--core-bg); color: var(--core-ink); border-color: var(--gold); border-width: 3px; }
+.node.recommended { background: var(--rec-bg); color: var(--rec-ink); border-color: var(--teal); }
+.node.prerequisite { background: var(--pre-bg); color: var(--pre-ink); border-color: var(--gray); border-width: 1px; }
+.node.elective { background: var(--el-bg); color: var(--el-ink); border: 2px dashed var(--violet); }
+.node.dim { opacity: .18; }
+.node.sel { box-shadow: 0 0 0 4px var(--gold), var(--shadow); }
+.node.hit { box-shadow: 0 0 0 3px var(--teal), var(--shadow); }
+path.edge { fill: none; stroke: var(--gray); stroke-width: 1.6; transition: opacity .15s, stroke .15s; }
+path.edge.conc { stroke-dasharray: 5 4; }
+path.edge.dim { opacity: .08; }
+path.edge.hl { stroke: var(--gold); stroke-width: 2.6; }
+#drawer { position: fixed; top: 0; right: 0; width: min(460px, 100vw); height: 100vh; background: var(--panel); border-left: 1px solid var(--line); box-shadow: -10px 0 30px rgba(0,0,0,.15); transform: translateX(105%); transition: transform .2s ease; overflow-y: auto; z-index: 10; padding: 22px 24px 40px; }
+#drawer.open { transform: none; }
+#drawer .close { position: absolute; top: 14px; right: 16px; border: 0; background: transparent; color: var(--muted); font-size: 22px; cursor: pointer; }
+#drawer h2 { margin: 6px 0 2px; font-size: 22px; }
+#drawer h4 { margin: 18px 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+#drawer .expr { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; background: var(--bg); border-radius: 8px; padding: 8px 10px; }
+#drawer ul { margin: 4px 0; padding-left: 18px; }
+.chip { display: inline-block; font-size: 12px; padding: 2px 8px; margin: 2px 4px 2px 0; border-radius: 6px; background: var(--rec-bg); color: var(--rec-ink); cursor: pointer; border: 0; font: inherit; font-size: 12px; }
+.badge-unv { background: var(--warn-bg); color: var(--warn-ink); }
+.badge-ok { background: #D1FAE5; color: #065F46; }
+section h2 { font-size: 20px; margin: 30px 0 8px; }
+table { border-collapse: collapse; width: 100%; background: var(--panel); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+td, th { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 13px; }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+footer { color: var(--muted); font-size: 12px; max-width: 1400px; margin: 0 auto; padding: 0 32px 40px; }
+@media (max-width: 700px) { header, main, footer { padding-left: 16px; padding-right: 16px; } h1 { font-size: 26px; } .legend { margin-left: 0; } }
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="../index.html">&larr; All careers</a>
+  <div class="eyebrow">UC Berkeley Career Roadmap · Catalog <span id="year"></span></div>
+  <h1 id="career"></h1>
+  <p class="summary" id="summary"></p>
+  <div id="badges"></div>
+</header>
+<main>
+  <div class="warn" id="warnings"></div>
+  <div id="profschool"></div>
+  <h2 style="font-size:18px;margin:22px 0 0">Relevant majors</h2>
+  <div class="cards" id="majors"></div>
+
+  <div class="toolbar">
+    <div class="seg" id="viewseg">
+      <button data-view="stage" class="on">By stage</button>
+      <button data-view="term">By term</button>
+    </div>
+    <div class="seg">
+      <button id="zoomout" title="Zoom out">−</button>
+      <button id="zoomreset" title="Reset zoom">100%</button>
+      <button id="zoomin" title="Zoom in">+</button>
+    </div>
+    <input type="search" id="search" placeholder="Find a course (e.g. 61B)">
+    <label><input type="checkbox" id="showel" checked> Show electives</label>
+    <div class="legend">
+      <span><i style="background:var(--core-bg);border:2px solid var(--gold)"></i>Core</span>
+      <span><i style="background:var(--rec-bg);border:2px solid var(--teal)"></i>Recommended</span>
+      <span><i style="background:var(--pre-bg);border:1px solid var(--gray)"></i>Prerequisite</span>
+      <span><i style="background:var(--el-bg);border:2px dashed var(--violet)"></i>Elective</span>
+      <span>- - concurrent OK</span>
+    </div>
+  </div>
+  <div id="viewport"><div id="canvas"><svg id="edges"></svg></div></div>
+  <p class="summary" style="margin-top:8px">Hover a course to trace its prerequisite chain; click it for details, student discussions, and sources.</p>
+
+  <section>
+    <h2>Alternative pathways</h2>
+    <p class="summary">Where a prerequisite can be satisfied in more than one way, the roadmap picks the option that reuses courses already in your plan. Re-run with <code>--prefer CODE</code> to choose differently.</p>
+    <table id="alts"><thead><tr><th>Needed for</th><th>Options</th><th>Chosen</th></tr></thead><tbody></tbody></table>
+  </section>
+</main>
+<aside id="drawer" aria-label="Course details"><button class="close" id="close" aria-label="Close">×</button><div id="detail"></div></aside>
+<footer>
+  Generated <span id="gen"></span>. Course data must be validated against the official UC Berkeley catalog for your catalog year;
+  this roadmap does not guarantee graduation or satisfy degree requirements. Student opinions are subjective.
+</footer>
+<script>
+const DATA = {"generated_at": "2026-12-25T06:49:54+00:00", "catalog_year": "2025-26", "career": {"id": "software-engineer", "name": "Software Engineer", "summary": "Designs, builds, and maintains software systems. Needs programming, data structures, algorithms, and systems knowledge plus team software-engineering practice.", "pathway": "direct", "professional_school": null}, "majors": [{"name": "Computer Science, BA", "college": "College of Computing, Data, and Society", "fit": "primary", "why": "The standard preparation; covers programming, algorithms, and systems.", "covered": ["Structure and Interpretation of Computer Programs", "Data structures", "Machine structures", "Discrete math and probability"], "missing": ["Calculus I (MATH 51)", "Calculus II (MATH 52)", "Linear algebra (MATH 54 or MATH 56 or EECS 16A + EECS 16B)"], "notes": "Upper division requires a set number of upper-division technical units (e.g. COMPSCI 170, 186, 162, 188, 189 are popular choices). Declaring requires meeting a GPA threshold in prerequisite courses; check the current declaration policy.", "url": "https://undergraduate.catalog.berkeley.edu/programs?search=Computer%20Science", "verification": "unverified"}, {"name": "Electrical Engineering and Computer Sciences, BS", "college": "College of Engineering", "fit": "primary", "why": "Same CS core with added hardware/EE breadth.", "covered": ["Programming", "Data structures", "Machine structures", "Discrete math and probability"], "missing": ["Designing Information Devices and Systems I (EECS 16A)", "Designing Information Devices and Systems II (EECS 16B)", "Calculus (MATH 51 + MATH 52)"], "notes": "Admission is through the College of Engineering. Also requires physics and engineering breadth.", "url": "https://undergraduate.catalog.berkeley.edu/programs?search=Electrical%20Engineering%20and%20Computer%20Sciences", "verification": "unverified"}, {"name": "Data Science, BA", "college": "College of Computing, Data, and Society", "fit": "secondary", "why": "Shares 61A/61B; add CS systems electives for SWE roles.", "covered": ["Program structures", "Data structures"], "missing": ["Foundations of Data Science (DATA C8)", "Calculus I (MATH 51)", "Calculus II (MATH 52)", "Linear algebra (MATH 54 or EECS 16A or MATH 56)", "Principles and Techniques of Data Science (DATA C100)", "Probability (DATA C140 or STAT 134 or EECS 126)", "Inference and decisions (DATA C102)", "Modeling, learning, and decision-making (one option) (COMPSCI 189 or STAT 154 or COMPSCI 188 or DATA 144)", "Human contexts and ethics (one option) (DATA C104)"], "notes": "Also requires computational/inferential depth electives and a domain emphasis. Check the official major page for the full, current list.", "url": "https://undergraduate.catalog.berkeley.edu/programs?search=Data%20Science", "verification": "unverified"}], "courses": [{"code": "COMPSCI 61A", "title": "The Structure and Interpretation of Computer Programs", "units": 4.0, "department": "Computer Science (COMPSCI)", "description": "Programming fundamentals in Python, Scheme, and SQL: higher-order functions, recursion, data abstraction, object-oriented programming, interpreters, and declarative programming.", "level": 0, "stage": "Foundations", "term": 1, "role": "core", "why": "Programming abstractions and problem solving.", "prereq_expression": "None", "prereq_note": "MATH 51 is recommended (may be taken concurrently).", "chosen_prereqs": [], "concurrent_prereqs": [], "external_prereqs": [], "unlocks": ["COMPSCI 61B", "COMPSCI 61C", "COMPSCI 70"], "cross_listed": [], "majors": [{"major": "Computer Science, BA", "requirement": "Structure and Interpretation of Computer Programs", "required": true}, {"major": "Electrical Engineering and Computer Sciences, BS", "requirement": "Programming", "required": true}, {"major": "Data Science, BA", "requirement": "Program structures", "required": false}], "verification": "unverified", "catalog_url": "https://undergraduate.catalog.berkeley.edu/courses?search=COMPSCI%2061A", "sources": ["https://undergraduate.catalog.berkeley.edu/courses?search=COMPSCI%2061A"], "retrieved_at": null, "reviews": {"code": "COMPSCI 61A", "reddit_search_url": "https://www.reddit.com/r/berkeley/search/?q=%22CS+61A%22+OR+%22COMPSCI+61A%22&restrict_sr=1", "class_schedule_url": "https://classes.berkeley.edu/search/class?search=COMPSCI+61A", "rmp_school_url": "https://www.ratemyprofessors.com/search/schools?q=UC%20Berkeley", "berkeleytime_url": "https://berkeleytime.com/catalog", "instructors": [], "discussions": null, "note": ""}}, {"code": "COMPSCI 61B", "title": "Data Structures", "units": 4.0, "department": "Computer Science (COMPSCI)", "description": "Data structures and algorithms in Java: lists, trees, hashing, heaps, graphs, sorting, asymptotic analysis, and building larger software projects.", "level": 1, "stage": "Building Blocks", "term": 2, "role": "core", "why": "Data structures, the heart of technical interviews and real code.", "prereq_expression": "COMPSCI 61A OR DATA C88C OR ENGIN 7", "prereq_note": null, "chosen_prereqs": ["COMPSCI 61A"], "concurrent_prereqs": [], "external_prereqs": [], "unlocks": ["COMPSCI 160", "COMPSCI 162", "COMPSCI 168", "COMPSCI 169A", "COMPSCI 170", "COMPSCI 186", "COMPSCI 61C"], "cross_listed": [], "majors": [{"major": "Computer Science, BA", "requirement": "Data structures", "required": false}, {"major": "Electrical Engineering and Computer Sciences, BS", "requirement": "Data structures", "required": false}, {"major": "Data Science, BA", "requirement": "Data structures", "required": false}], "verification": "unverified", "catalog_url": "https://undergraduate.catalog.berkeley.edu/courses?search=COMPSCI%2061B", "sources": ["https://undergraduate.catalog.berkeley.edu/courses?search=COMPSCI%2061B"], "retrieved_at": null, "reviews": {"code": "COMPSCI 61B", "reddit_search_url": "https://www.reddit.com/r/berkeley/search/?q=%22CS+61B%22+OR+%22COMPSCI+61B%22&restrict_sr=1", "class_schedule_url": "https://classes.berkeley.edu/search/class?search=COMPSCI+61B", "rmp_school_url": "https://www.ratemyprofessors.com/search/schools?q=UC%20Berkeley", "berkeleytime_url": "https://berkeleytime.com/catalog", "instructors": [], "discussions": null, "note": ""}}, {"code": "COMPSCI 70", "title": "Discrete Mathematics and Probability Theory", "units": 4.0, "department": "Computer Science (COMPSCI)", "description": "Proofs, logic, graph theory, modular arithmetic, RSA, polynomials, counting, and discrete and continuous probability.", "level": 1, "stage": "Building Blocks", "term": 2, "role": "core", "why": "Proof and probability foundations for algorithms.", "prereq_expression": "COMPSCI 61A", "prereq_note": "Officially \"sophomore mathematical maturity and programming experience equivalent to COMPSCI 61A\".", "chosen_prereqs": ["COMPSCI 61A"], "concurrent_prereqs": [], "external_prereqs": [], "unlocks": ["COMPSCI 161", "COMPSCI 162", "COMPSCI 170"], "cross_listed": [], "majors": [{"major": "Computer Science, BA", "requirement": "Discrete math and probability", "required": true}, {"major": "Electrical Engineering and Computer Sciences, BS", "requirement": "Discrete math and probability", "required": true}], "verification": "unverified", "catalog_url": "https://undergraduate.catalog.berkeley.edu/courses?search=COMPSCI%2070", "sources": ["https://undergraduate.catalog.berkeley.edu/courses?search=COMPSCI%2070"], "retrieved_at": null, "reviews": {"code": "COMPSCI 70", "reddit_search_url": "https://www.reddit.com/r/berkeley/search/?q=%22CS+70%22+OR+%22COMPSCI+70%22&restrict_sr=1", "class_schedule_url": "https://classes.berkeley.edu/search/class?search=COMPSCI+70", "rmp_school_url": "https://www.ratemyprofessors.com/search/schools?q=UC%20Berkeley", "berkeleytime_url": "https://berkeleytime.com/catalog", "instructors": [], "discussions": null, "note": ""}}, {"code": "COMPSCI 170", "title": "Efficient Algorithms and Intractable Problems", "units": 4.0, "department": "Computer Science (COMPSCI)", "description": "Algorithm design and analysis: divide and conquer, graph algorithms, greedy, dynamic programming, linear programming, NP-completeness, and approximation.", "level": 2, "stage": "Intermediate", "term": 3, "role": "core", "why": "Algorithm design and complexity.", "prereq_expression": "(COMPSCI 61B OR COMPSCI 61BL) AND COMPSCI 70", "prereq_note": null, "chosen_prereqs": ["COMPSCI 61B", "COMPSCI 70"], "concurrent_prereqs": [], "external_prereqs": [], "unlocks": [], "cross_listed": [], "majors": [], "verification": "unverified", "catalog_url": "https://undergraduate.catalog.berkeley.edu/courses?search=COMPSCI%20170", "sources": ["https://undergraduate.catalog.berkeley.edu/courses?search=COMPSCI%20170"], "retrieved_at": null, "reviews": {"code": "COMPSCI 170", "reddit_search_url": "https://www.reddit.com/r/berkeley/search/?q=%22CS+170%22+OR+%22COMPSCI+170%22&restrict_sr=1", "class_schedule_url": "https://classes.berkeley.edu/search/class?search=COMPSCI+170", "rmp_school_url": "https://www.ratemyprofessors.com/search/schools?q=UC%20Berkeley", "berkeleytime_url": "https://berkeleytime.com/catalog", "instructors": [], "discussions": null, "note": ""}}, {"code": "COMPSCI 61C", "title": "Great Ideas of Computer Architecture (Machine Structures)", "units": 4.0, "department": "Computer Science (COMPSCI)", "description": "How computers run programs: C, memory management, RISC-V assembly, digital logic, caches, parallelism, and performance.", "level": 2, "stage": "Intermediate", "term": 3, "role": "core", "why": "How code runs on hardware; C and performance.", "prereq_expression": "COMPSCI 61A AND (COMPSCI 61B OR COMPSCI 61BL)", "prereq_note": "Equivalent programming experience may be accepted.", "chosen_prereqs": ["COMPSCI 61A", "COMPSCI 61B"], "concurrent_prereqs": [], "external_prereqs": [], "unlocks": ["COMPSCI 161", "COMPSCI 162", "COMPSCI 168", "COMPSCI 169A", "COMPSCI 186"], "cross_listed": [], "majors": [{"major": "Computer Science, BA", "requirement": "Machine structures", "required": true}, {"major": "Electrical Engineering and Computer Sciences, BS", "requirement": "Machine structures", "required": true}], "verification": "unverified", "catalog_url": "https://undergraduate.catalog.berkeley.edu/courses?search=COMPSCI%2061C", "sources": ["https://undergraduate.catalog.berkeley.edu/courses?search=COMPSCI%2061C"], "retrieved_at": null, "reviews": {"code": "COMPSCI 61C", "reddit_search_url": "https://www.reddit.com/r/berkeley/search/?q=%22CS+61C%22+OR+%22COMPSCI+61C%22&restrict_sr=1", "class_schedule_url": "https://classes.berkeley.edu/search/class?search=COMPSCI+61C", "rmp_school_url": "https://www.ratemyprofessors.com/search/schools?q=UC%20Berkeley", "berkeleytime_url": "https://berkeleytime.com/catalog", "instructors": [], "discussions": null, "note": ""}}, {"code": "COMPSCI 160", "title": "User Interface Design and Development", "units": 4.0, "department": "Computer Science (COMPSCI)", "description": "Human-centered design: needfinding, prototyping, usability evaluation, and building interactive applications.", "level": 2, "stage": "Intermediate", "term": 3, "role": "elective", "why": "Building usable user-facing applications.", "prereq_expression": "COMPSCI 61B OR COMPSCI 61BL", "prereq_note": null, "chosen_prereqs": ["COMPSCI 61B"], "concurrent_prereqs": [], "external_prereqs": [], "unlocks": [], "cross_listed": [], "majors": [], "verification": "unverified", "catalog_url": "https://undergraduate.catalog.berkeley.edu/courses?search=COMPSCI%20160", "sources": ["https://undergraduate.catalog.berkeley.edu/courses?search=COMPSCI%20160"], "retrieved_at": null, "reviews": {"code": "COMPSCI 160", "reddit_search_url": "https://www.reddit.com/r/berkeley/search/?q=%22CS+160%22+OR+%22COMPSCI+160%22&restrict_sr=1", "class_schedule_url": "https://classes.berkeley.edu/search/class?search=COMPSCI+160", "rmp_school_url": "https://www.ratemyprofessors.com/search/schools?q=UC%20Berkeley", "berkeleytime_url": "https://berkeleytime.com/catalog", "instructors": [], "discussions": null, "note": ""}}, {"code": "COMPSCI 169A", "title": "Introduction to Software Engineering", "units": 4.0, "department": "Computer Science (COMPSCI)", "description": "Agile software development in teams: requirements, testing, design patterns, SaaS architecture, and deployment.", "level": 3, "stage": "Advanced & Specialized", "term": 4, "role": "core", "why": "Team-based software engineering practices.", "prereq_expression": "(COMPSCI 61B OR COMPSCI 61BL) AND COMPSCI 61C", "prereq_note": null, "chosen_prereqs": ["COMPSCI 61B", "COMPSCI 61C"], "concurrent_prereqs": [], "external_prereqs": [], "unlocks": [], "cross_listed": [], "majors": [], "verification": "unverified", "catalog_url": "https://undergraduate.catalog.berkeley.edu/courses?search=COMPSCI%20169A", "sources": ["https://undergraduate.catalog.berkeley.edu/courses?search=COMPSCI%20169A"], "retrieved_at": null, "reviews": {"code": "COMPSCI 169A", "reddit_search_url": "https://www.reddit.com/r/berkeley/search/?q=%22CS+169A%22+OR+%22COMPSCI+169A%22&restrict_sr=1", "class_schedule_url": "https://classes.berkeley.edu/search/class?search=COMPSCI+169A", "rmp_school_url": "https://www.ratemyprofessors.com/search/schools?q=UC%20Berkeley", "berkeleytime_url": "https://berkeleytime.com/catalog", "instructors": [], "discussions": null, "note": ""}}, {"code": "COMPSCI 162", "title": "Operating Systems and System Programming", "units": 4.0, "department": "Computer Science (COMPSCI)", "description": "Processes, threads, concurrency, scheduling, virtual memory, file systems, and distributed systems, with substantial systems-programming projects in C.", "level": 3, "stage": "Advanced & Specialized", "term": 4, "role": "recommended", "why": "Operating systems, concurrency, and systems programming.", "prereq_expression": "(COMPSCI 61B OR COMPSCI 61BL) AND COMPSCI 61C AND COMPSCI 70", "prereq_note": null, "chosen_prereqs": ["COMPSCI 61B", "COMPSCI 61C", "COMPSCI 70"], "concurrent_prereqs": [], "external_prereqs": [], "unlocks": [], "cross_listed": [], "majors": [], "verification": "unverified", "catalog_url": "https://undergraduate.catalog.berkeley.edu/courses?search=COMPSCI%20162", "sources": ["https://undergraduate.catalog.berkeley.edu/courses?search=COMPSCI%20162"], "retrieved_at": null, "reviews": {"code": "COMPSCI 162", "reddit_search_url": "https://www.reddit.com/r/berkeley/search/?q=%22CS+162%22+OR+%22COMPSCI+162%22&restrict_sr=1", "class_schedule_url": "https://classes.berkeley.edu/search/class?search=COMPSCI+162", "rmp_school_url": "https://www.ratemyprofessors.com/search/schools?q=UC%20Berkeley", "berkeleytime_url": "https://berkeleytime.com/catalog", "instructors": [], "discussions": null, "note": ""}}, {"code": "COMPSCI 186", "title": "Introduction to Database Systems", "units": 4.0, "department": "Computer Science (COMPSCI)", "description": "How database systems work: storage, indexing, query processing and optimization, transactions, recovery, SQL, and data modeling.", "level": 3, "stage": "Advanced & Specialized", "term": 4, "role": "recommended", "why": "Most applications sit on top of a database.", "prereq_expression": "(COMPSCI 61B OR COMPSCI 61BL) AND COMPSCI 61C", "prereq_note": "COMPSCI 70 is often recommended.", "chosen_prereqs": ["COMPSCI 61B", "COMPSCI 61C"], "concurrent_prereqs": [], "external_prereqs": [], "unlocks": [], "cross_listed": [], "majors": [], "verification": "unverified", "catalog_url": "https://undergraduate.catalog.berkeley.edu/courses?search=COMPSCI%20186", "sources": ["https://undergraduate.catalog.berkeley.edu/courses?search=COMPSCI%20186"], "retrieved_at": null, "reviews": {"code": "COMPSCI 186", "reddit_search_url": "https://www.reddit.com/r/berkeley/search/?q=%22CS+186%22+OR+%22COMPSCI+186%22&restrict_sr=1", "class_schedule_url": "https://classes.berkeley.edu/search/class?search=COMPSCI+186", "rmp_school_url": "https://www.ratemyprofessors.com/search/schools?q=UC%20Berkeley", "berkeleytime_url": "https://berkeleytime.com/catalog", "instructors": [], "discussions": null, "note": ""}}, {"code": "COMPSCI 161", "title": "Computer Security", "units": 4.0, "department": "Computer Science (COMPSCI)", "description": "Memory safety, cryptography, web and network security, and designing secure systems.", "level": 3, "stage": "Advanced & Specialized", "term": 5, "role": "elective", "why": "Writing secure software.", "prereq_expression": "COMPSCI 61C AND COMPSCI 70", "prereq_note": null, "chosen_prereqs": ["COMPSCI 61C", "COMPSCI 70"], "concurrent_prereqs": [], "external_prereqs": [], "unlocks": [], "cross_listed": [], "majors": [], "verification": "unverified", "catalog_url": "https://undergraduate.catalog.berkeley.edu/courses?search=COMPSCI%20161", "sources": ["https://undergraduate.catalog.berkeley.edu/courses?search=COMPSCI%20161"], "retrieved_at": null, "reviews": {"code": "COMPSCI 161", "reddit_search_url": "https://www.reddit.com/r/berkeley/search/?q=%22CS+161%22+OR+%22COMPSCI+161%22&restrict_sr=1", "class_schedule_url": "https://classes.berkeley.edu/search/class?search=COMPSCI+161", "rmp_school_url": "https://www.ratemyprofessors.com/search/schools?q=UC%20Berkeley", "berkeleytime_url": "https://berkeleytime.com/catalog", "instructors": [], "discussions": null, "note": ""}}, {"code": "COMPSCI 168", "title": "Introduction to the Internet - Architecture and Protocols", "units": 4.0, "department": "Computer Science (COMPSCI)", "description": "How the Internet works: routing, transport protocols, congestion control, DNS, the web, and datacenter networking.", "level": 3, "stage": "Advanced & Specialized", "term": 5, "role": "elective", "why": "How networked applications communicate.", "prereq_expression": "(COMPSCI 61B OR COMPSCI 61BL) AND COMPSCI 61C", "prereq_note": null, "chosen_prereqs": ["COMPSCI 61B", "COMPSCI 61C"], "concurrent_prereqs": [], "external_prereqs": [], "unlocks": [], "cross_listed": [], "majors": [], "verification": "unverified", "catalog_url": "https://undergraduate.catalog.berkeley.edu/courses?search=COMPSCI%20168", "sources": ["https://undergraduate.catalog.berkeley.edu/courses?search=COMPSCI%20168"], "retrieved_at": null, "reviews": {"code": "COMPSCI 168", "reddit_search_url": "https://www.reddit.com/r/berkeley/search/?q=%22CS+168%22+OR+%22COMPSCI+168%22&restrict_sr=1", "class_schedule_url": "https://classes.berkeley.edu/search/class?search=COMPSCI+168", "rmp_school_url": "https://www.ratemyprofessors.com/search/schools?q=UC%20Berkeley", "berkeleytime_url": "https://berkeleytime.com/catalog", "instructors": [], "discussions": null, "note": ""}}], "edges": [{"from": "COMPSCI 61A", "to": "COMPSCI 61B", "concurrent": false}, {"from": "COMPSCI 61A", "to": "COMPSCI 61C", "concurrent": false}, {"from": "COMPSCI 61A", "to": "COMPSCI 70", "concurrent": false}, {"from": "COMPSCI 61B", "to": "COMPSCI 61C", "concurrent": false}, {"from": "COMPSCI 61B", "to": "COMPSCI 170", "concurrent": false}, {"from": "COMPSCI 61B", "to": "COMPSCI 169A", "concurrent": false}, {"from": "COMPSCI 61B", "to": "COMPSCI 162", "concurrent": false}, {"from": "COMPSCI 61B", "to": "COMPSCI 186", "concurrent": false}, {"from": "COMPSCI 61B", "to": "COMPSCI 168", "concurrent": false}, {"from": "COMPSCI 61B", "to": "COMPSCI 160", "concurrent": false}, {"from": "COMPSCI 61C", "to": "COMPSCI 169A", "concurrent": false}, {"from": "COMPSCI 61C", "to": "COMPSCI 162", "concurrent": false}, {"from": "COMPSCI 61C", "to": "COMPSCI 186", "concurrent": false}, {"from": "COMPSCI 61C", "to": "COMPSCI 161", "concurrent": false}, {"from": "COMPSCI 61C", "to": "COMPSCI 168", "concurrent": false}, {"from": "COMPSCI 70", "to": "COMPSCI 170", "concurrent": false}, {"from": "COMPSCI 70", "to": "COMPSCI 162", "concurrent": false}, {"from": "COMPSCI 70", "to": "COMPSCI 161", "concurrent": false}], "terms": [["COMPSCI 61A"], ["COMPSCI 61B", "COMPSCI 70"], ["COMPSCI 61C", "COMPSCI 170", "COMPSCI 160"], ["COMPSCI 162", "COMPSCI 169A", "COMPSCI 186"], ["COMPSCI 161", "COMPSCI 168"]], "alternatives": [{"courses": ["COMPSCI 61B"], "options": ["COMPSCI 61A", "DATA C88C", "ENGIN 7"], "chosen": "COMPSCI 61A"}, {"courses": ["COMPSCI 61C", "COMPSCI 170", "COMPSCI 169A", "COMPSCI 162", "COMPSCI 186", "COMPSCI 168", "COMPSCI 160"], "options": ["COMPSCI 61B", "COMPSCI 61BL"], "chosen": "COMPSCI 61B"}], "warnings": ["11 of 11 courses have not been verified against the official 2025-26 catalog. Confirm prerequisites with the catalog and an advisor.", "Term placement assumes every course is offered every term; check the class schedule."], "total_units": 44.0};
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const STAGES = ["Foundations", "Building Blocks", "Intermediate", "Advanced & Specialized"];
+const STAGE_VARS = ["--s0", "--s1", "--s2", "--s3"];
+const byCode = Object.fromEntries(DATA.courses.map((c) => [c.code, c]));
+const preds = {}, succs = {};
+DATA.edges.forEach((e) => { (preds[e.to] ||= []).push(e.from); (succs[e.from] ||= []).push(e.to); });
+
+$("#year").textContent = DATA.catalog_year;
+$("#career").innerHTML = esc(DATA.career.name) + ' <span class="accent">roadmap</span>';
+$("#summary").textContent = DATA.career.summary;
+$("#gen").textContent = new Date(DATA.generated_at).toLocaleString();
+$("#badges").innerHTML =
+  `<span class="pill gold">${DATA.career.pathway === "pre-professional" ? "Pre-professional pathway" : "Direct undergraduate pathway"}</span>` +
+  `<span class="pill">${DATA.courses.length} courses</span><span class="pill">≈ ${DATA.total_units} units</span>` +
+  `<span class="pill">${DATA.terms.length} terms (suggested)</span>`;
+$("#warnings").innerHTML = "<strong>Before you rely on this</strong><ul>" + DATA.warnings.map((w) => `<li>${esc(w)}</li>`).join("") + "</ul>";
+if (DATA.career.professional_school) {
+  const p = DATA.career.professional_school;
+  $("#profschool").innerHTML = `<div class="card"><h3>Professional school required: ${esc(p.degree)}</h3><div class="meta">${esc(p.note)}</div></div>`;
+}
+$("#majors").innerHTML = DATA.majors.map((m) => {
+  const total = m.covered.length + m.missing.length, pct = total ? Math.round(100 * m.covered.length / total) : 0;
+  return `<div class="card"><h3>${esc(m.name)}</h3>
+    <div class="meta">${esc(m.college)} · ${m.fit === "primary" ? "Primary fit" : "Also relevant"}</div>
+    <p style="margin:6px 0">${esc(m.why)}</p>
+    <div class="meter"><span style="width:${pct}%"></span></div>
+    <div class="meta">Roadmap covers ${m.covered.length}/${total} listed lower-div/core requirements${m.missing.length ? ". Still needed: " + esc(m.missing.join("; ")) : ""}</div>
+    <div class="meta" style="margin-top:6px"><a href="${esc(m.url)}" target="_blank" rel="noopener">Official program page ↗</a> · ${m.verification === "verified" ? "verified" : "unverified summary"}</div></div>`;
+}).join("");
+
+$("#alts tbody").innerHTML = DATA.alternatives.length
+  ? DATA.alternatives.map((a) => `<tr><td>${a.courses.map(esc).join(", ")}</td><td>${a.options.map(esc).join(" <em>or</em> ")}</td><td><strong>${esc(a.chosen)}</strong></td></tr>`).join("")
+  : `<tr><td colspan="3">No alternative prerequisites in this roadmap.</td></tr>`;
+
+// ---------- layout ----------
+const NODE_W = 230, NODE_H = 78, GAP_X = 90, GAP_Y = 20, TOP = 64, LEFT = 24;
+let view = "stage", zoom = 1, showElectives = true, selected = null;
+const canvas = $("#canvas"), svg = $("#edges");
+const nodes = {};
+DATA.courses.forEach((c) => {
+  const el = document.createElement("div");
+  el.className = "node " + c.role;
+  el.innerHTML = `<div class="code"><span>${esc(c.code)}</span><span class="role">${c.role.toUpperCase()}</span></div>
+    <div class="title">${esc(c.title)}</div><div class="unv">${c.units ?? "?"} units${c.verification === "verified" ? " · ✓ verified" : " · unverified"}</div>`;
+  el.addEventListener("mouseenter", () => highlight(c.code));
+  el.addEventListener("mouseleave", () => highlight(selected));
+  el.addEventListener("click", () => openDetail(c.code));
+  canvas.appendChild(el);
+  nodes[c.code] = el;
+});
+
+function columns() {
+  const visible = DATA.courses.filter((c) => showElectives || c.role !== "elective");
+  if (view === "stage") {
+    return STAGES.map((s, i) => ({ label: `${i + 1}. ${s}`, color: STAGE_VARS[i], items: visible.filter((c) => c.stage === s) })).filter((c) => c.items.length);
+  }
+  return DATA.terms.map((codes, i) => ({ label: `Term ${i + 1}`, color: STAGE_VARS[Math.min(i, 3)], items: visible.filter((c) => codes.includes(c.code)) })).filter((c) => c.items.length);
+}
+
+function layout() {
+  canvas.querySelectorAll(".colhead").forEach((n) => n.remove());
+  const pos = {};
+  const cols = columns();
+  let maxY = 0;
+  cols.forEach((col, i) => {
+    const x = LEFT + i * (NODE_W + GAP_X);
+    const head = document.createElement("div");
+    head.className = "colhead";
+    head.style.cssText = `left:${x}px;width:${NODE_W}px;color:var(${col.color});background:color-mix(in srgb, var(${col.color}) 14%, transparent)`;
+    head.textContent = col.label.toUpperCase();
+    canvas.appendChild(head);
+    const bary = (c) => { const ys = (preds[c.code] || []).filter((p) => pos[p]).map((p) => pos[p].y); return ys.length ? ys.reduce((a, b) => a + b) / ys.length : 1e9; };
+    const items = i === 0 ? col.items : [...col.items].sort((a, b) => bary(a) - bary(b) || a.code.localeCompare(b.code));
+    items.forEach((c, j) => { pos[c.code] = { x, y: TOP + j * (NODE_H + GAP_Y) }; maxY = Math.max(maxY, pos[c.code].y + NODE_H); });
+  });
+  Object.entries(nodes).forEach(([code, el]) => {
+    const p = pos[code];
+    el.style.display = p ? "" : "none";
+    if (p) { el.style.left = p.x + "px"; el.style.top = p.y + "px"; }
+  });
+  const W = LEFT * 2 + cols.length * (NODE_W + GAP_X), H = maxY + 40;
+  canvas.style.width = W + "px"; canvas.style.height = H + "px";
+  svg.setAttribute("width", W); svg.setAttribute("height", H);
+  svg.innerHTML = `<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--gray)"/></marker></defs>`;
+  DATA.edges.forEach((e) => {
+    const a = pos[e.from], b = pos[e.to];
+    if (!a || !b) return;
+    let d;
+    if (a.x === b.x) {
+      const sx = a.x + NODE_W, sy = a.y + NODE_H / 2, ey = b.y + NODE_H / 2;
+      d = `M${sx},${sy} C${sx + 50},${sy} ${sx + 50},${ey} ${sx + 2},${ey}`;
+    } else {
+      const sx = a.x + NODE_W, sy = a.y + NODE_H / 2, ex = b.x, ey = b.y + NODE_H / 2, m = (sx + ex) / 2;
+      d = `M${sx},${sy} C${m},${sy} ${m},${ey} ${ex - 3},${ey}`;
+    }
+    const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    p.setAttribute("d", d);
+    p.setAttribute("class", "edge" + (e.concurrent ? " conc" : ""));
+    p.setAttribute("marker-end", "url(#ah)");
+    p.dataset.from = e.from; p.dataset.to = e.to;
+    svg.appendChild(p);
+  });
+  canvas.style.transform = `scale(${zoom})`;
+  highlight(selected);
+}
+
+function closure(code, map) {
+  const out = new Set(), stack = [code];
+  while (stack.length) { const c = stack.pop(); (map[c] || []).forEach((n) => { if (!out.has(n)) { out.add(n); stack.push(n); } }); }
+  return out;
+}
+function highlight(code) {
+  const on = code ? new Set([code, ...closure(code, preds), ...closure(code, succs)]) : null;
+  Object.entries(nodes).forEach(([c, el]) => { el.classList.toggle("dim", !!on && !on.has(c)); el.classList.toggle("sel", c === selected); });
+  svg.querySelectorAll("path.edge").forEach((p) => {
+    const lit = on && on.has(p.dataset.from) && on.has(p.dataset.to);
+    p.classList.toggle("dim", !!on && !lit); p.classList.toggle("hl", !!lit);
+  });
+}
+
+function chipList(codes) {
+  return codes && codes.length ? codes.map((c) => byCode[c] ? `<button class="chip" data-go="${esc(c)}">${esc(c)}</button>` : `<span class="chip">${esc(c)}</span>`).join("") : "<span class='meta'>None</span>";
+}
+function openDetail(code) {
+  selected = code;
+  const c = byCode[code], r = c.reviews;
+  let reviews = "<p class='meta'>Review links unavailable.</p>";
+  if (r) {
+    const disc = r.discussions;
+    const posts = disc && disc.posts && disc.posts.length
+      ? `<ul>${disc.posts.map((p) => `<li><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a> <span class="meta">(${esc(p.created)} · ${p.score} pts · ${p.num_comments} comments)</span></li>`).join("")}</ul>
+         <div class="meta">Source: ${esc(disc.source)}, fetched ${esc(disc.fetched_at || "")}.</div>
+         ${disc.themes && Object.keys(disc.themes).length ? `<div class="meta">Common themes (posts mentioning, of ${disc.sample_size}): ${Object.entries(disc.themes).map(([k, v]) => `${esc(k)} ${v}`).join(" · ")}</div>` : ""}`
+      : `<p class="meta">No discussions fetched${r.note ? ": " + esc(r.note) : ""}. Use the search link below.</p>`;
+    const profs = r.instructors && r.instructors.length
+      ? `<ul>${r.instructors.map((i) => `<li>${esc(i.name)} (${esc(i.term)}) <a href="${esc(i.rmp_url)}" target="_blank" rel="noopener">Rate My Professors search ↗</a></li>`).join("")}</ul>`
+      : `<p class="meta">Instructors change each term. Find them on the <a href="${esc(r.class_schedule_url)}" target="_blank" rel="noopener">Berkeley class schedule ↗</a>, then search <a href="${esc(r.rmp_school_url)}" target="_blank" rel="noopener">Rate My Professors ↗</a>.</p>`;
+    reviews = `<h4>Student discussions</h4>${posts}
+      <p><a href="${esc(r.reddit_search_url)}" target="_blank" rel="noopener">Search r/berkeley for ${esc(code)} ↗</a> · <a href="${esc(r.berkeleytime_url)}" target="_blank" rel="noopener">Grade distributions (Berkeleytime) ↗</a></p>
+      <h4>Professors</h4>${profs}
+      <p class="meta">Student opinions are subjective and vary by instructor and term.</p>`;
+  }
+  $("#detail").innerHTML = `
+    <div class="eyebrow">${esc(c.department)} · ${esc(c.stage)} · Term ${c.term ?? "?"}</div>
+    <h2>${esc(c.code)}</h2>
+    <div style="font-weight:600">${esc(c.title)}</div>
+    <div style="margin:8px 0"><span class="pill">${esc(c.role)}</span><span class="pill">${c.units ?? "?"} units</span>
+      <span class="pill ${c.verification === "verified" ? "badge-ok" : "badge-unv"}">${c.verification === "verified" ? "✓ verified" : "unverified, check catalog"}</span></div>
+    <p>${esc(c.description)}</p>
+    <h4>Why it matters for ${esc(DATA.career.name)}</h4><p>${esc(c.why)}</p>
+    ${c.majors.length ? `<h4>Major requirements</h4><ul>${c.majors.map((m) => `<li>${esc(m.major)}: ${esc(m.requirement)} ${m.required ? "(required)" : "(one of several options)"}</li>`).join("")}</ul>` : ""}
+    <h4>Prerequisites (catalog expression)</h4><div class="expr">${esc(c.prereq_expression)}</div>
+    ${c.prereq_note ? `<p class="meta">${esc(c.prereq_note)}</p>` : ""}
+    <h4>In this plan, take first</h4>${chipList(c.chosen_prereqs)}
+    ${c.concurrent_prereqs.length ? `<h4>Can take at the same time</h4>${chipList(c.concurrent_prereqs)}` : ""}
+    ${c.external_prereqs.length ? `<h4>Not in database, check manually</h4>${chipList(c.external_prereqs)}` : ""}
+    <h4>Unlocks</h4>${chipList(c.unlocks)}
+    ${c.cross_listed.length ? `<h4>Cross-listed as</h4><p>${c.cross_listed.map(esc).join(", ")}</p>` : ""}
+    ${reviews}
+    <h4>Sources</h4><ul>${(c.sources.length ? c.sources : [c.catalog_url]).map((u) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a></li>`).join("")}</ul>
+    ${c.retrieved_at ? `<p class="meta">Retrieved ${esc(c.retrieved_at)}</p>` : `<p class="meta">Curated seed data (catalog ${esc(DATA.catalog_year)}); not yet checked against the live catalog.</p>`}`;
+  $("#drawer").classList.add("open");
+  $("#detail").querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => { openDetail(b.dataset.go); nodes[b.dataset.go].scrollIntoView({ behavior: "smooth", block: "center", inline: "center" }); }));
+  highlight(code);
+}
+$("#close").addEventListener("click", () => { $("#drawer").classList.remove("open"); selected = null; highlight(null); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("#close").click(); });
+
+$("#viewseg").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  view = b.dataset.view;
+  $("#viewseg").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+  layout();
+});
+const setZoom = (z) => { zoom = Math.min(1.6, Math.max(0.4, z)); $("#zoomreset").textContent = Math.round(zoom * 100) + "%"; canvas.style.transform = `scale(${zoom})`; };
+$("#zoomin").onclick = () => setZoom(zoom + 0.1);
+$("#zoomout").onclick = () => setZoom(zoom - 0.1);
+$("#zoomreset").onclick = () => setZoom(1);
+$("#viewport").addEventListener("wheel", (e) => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); setZoom(zoom - e.deltaY * 0.002); } }, { passive: false });
+$("#showel").addEventListener("change", (e) => { showElectives = e.target.checked; layout(); });
+$("#search").addEventListener("input", (e) => {
+  const q = e.target.value.trim().toLowerCase();
+  let first = null;
+  Object.entries(nodes).forEach(([code, el]) => {
+    const c = byCode[code], hit = q && (code.toLowerCase().includes(q) || c.title.toLowerCase().includes(q));
+    el.classList.toggle("hit", !!hit);
+    if (hit && !first) first = el;
+  });
+  if (first) first.scrollIntoView({ behavior: "smooth", block: "center", inline: "center" });
+});
+layout();
+</script>
+</body>
+</html>

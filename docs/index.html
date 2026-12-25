@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Berkeley Career Roadmaps</title>
+<meta name="description" content="Pick a career and see which UC Berkeley courses lead there, in prerequisite order.">
+<style>
+:root { --bg: #f7f7f4; --panel: #fff; --ink: #14213d; --muted: #5b6475; --line: #d9dce3; --blue: #003262; --gold: #fdb515; --chip: #e6f0f7; --chip-ink: #0b2540; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0f1420; --panel: #161d2c; --ink: #e8ecf4; --muted: #9aa4b8; --line: #2a3448; --blue: #8ec5ff; --chip: #18324a; --chip-ink: #dbeafe; } }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
+main { max-width: 1120px; margin: 0 auto; padding: 56px 24px; }
+h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 12px; max-width: 16ch; }
+.intro { color: var(--muted); max-width: 60ch; margin: 0 0 28px; }
+input { width: min(420px, 100%); font: inherit; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--ink); }
+input:focus-visible, .card:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; margin: 28px 0; }
+.card { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px; color: inherit; text-decoration: none; transition: border-color .15s, transform .15s; }
+.card:hover { border-color: var(--gold); transform: translateY(-2px); }
+.card[hidden] { display: none; }
+.card h2 { font-size: 21px; margin: 2px 0 6px; }
+.card p { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; }
+.card ul { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: auto 0 12px; padding: 0; }
+.card li { background: var(--chip); color: var(--chip-ink); border-radius: 6px; padding: 2px 8px; font-size: 12.5px; }
+.path { font-size: 13px; color: var(--blue); font-weight: 600; }
+.meta, footer { color: var(--muted); font-size: 13px; }
+footer { border-top: 1px solid var(--line); padding-top: 18px; max-width: 75ch; }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>What do you want to be after Berkeley?</h1>
+  <p class="intro">Pick a career to see the courses that lead there, in the order you'd take them. Hover over a course to trace its prerequisites, or click it for details.</p>
+  <input id="q" type="search" placeholder="Search a career, major, or course" aria-label="Search careers">
+  <div class="grid" id="grid">
+<a class="card" href="careers/data-engineer.html" data-keywords="data engineer data engineering analytics engineer etl developer big data engineer data platform engineer compsci 61a data c8 math 51 data c104 compsci 61b compsci 70 math 52 compsci 61c data c100 math 54 compsci 170 compsci 186 data c101 compsci 162 compsci 168 data science, ba computer science, ba electrical engineering and computer sciences, bs"><span class="path">Direct from undergrad</span><h2>Data Engineer</h2><p>Builds and maintains the pipelines, warehouses, and data systems that analysts and ML teams depend on. Needs strong programming, databases, and systems fundamentals.</p><ul><li>COMPSCI 61A</li><li>DATA C8</li><li>COMPSCI 61B</li><li>COMPSCI 61C</li></ul><span class="meta">15 courses, 5 terms</span></a>
+<a class="card" href="careers/software-engineer.html" data-keywords="software engineer software developer swe developer programmer backend engineer full stack engineer web developer compsci 61a compsci 61b compsci 70 compsci 170 compsci 61c compsci 160 compsci 169a compsci 162 compsci 186 compsci 161 compsci 168 computer science, ba electrical engineering and computer sciences, bs data science, ba"><span class="path">Direct from undergrad</span><h2>Software Engineer</h2><p>Designs, builds, and maintains software systems. Needs programming, data structures, algorithms, and systems knowledge plus team software-engineering practice.</p><ul><li>COMPSCI 61A</li><li>COMPSCI 61B</li><li>COMPSCI 70</li><li>COMPSCI 170</li></ul><span class="meta">11 courses, 5 terms</span></a>
+<a class="card" href="careers/data-scientist.html" data-keywords="data scientist data science data analyst analytics quantitative analyst research data scientist compsci 61a data c8 math 51 data c104 compsci 70 math 52 stat 133 data c100 data c140 math 54 math 53 stat 134 data c102 compsci 189 stat 135 data 144 data science, ba statistics, ba computer science, ba"><span class="path">Direct from undergrad</span><h2>Data Scientist</h2><p>Uses statistics, programming, and domain knowledge to answer questions and build predictive models from data.</p><ul><li>COMPSCI 61A</li><li>DATA C8</li><li>DATA C100</li><li>DATA C140</li></ul><span class="meta">16 courses, 6 terms</span></a>
+<a class="card" href="careers/machine-learning-engineer.html" data-keywords="machine learning engineer ml engineer mle ai engineer deep learning engineer applied scientist compsci 61a data c8 math 51 compsci 61b compsci 70 math 52 math 53 math 54 compsci 188 compsci 61c data c100 compsci 170 info 159 compsci 189 compsci 162 computer science, ba data science, ba statistics, ba"><span class="path">Direct from undergrad</span><h2>Machine Learning Engineer</h2><p>Builds and deploys machine learning systems in production. Needs ML theory, strong math, and software engineering.</p><ul><li>COMPSCI 61A</li><li>COMPSCI 61B</li><li>COMPSCI 70</li><li>MATH 53</li></ul><span class="meta">15 courses, 5 terms</span></a>
+<a class="card" href="careers/product-manager.html" data-keywords="product manager pm product management technical product manager tpm product owner compsci 61a data c8 ugba 10 econ 1 math 51 math 52 compsci 61b compsci 160 compsci 61c math 54 data c100 compsci 169a computer science, ba data science, ba business administration, bs (haas) economics, ba"><span class="path">Direct from undergrad</span><h2>Product Manager</h2><p>Decides what to build and why, working across engineering, design, and business. There is no &quot;PM major&quot;; common preparation combines technical literacy with business and design.</p><ul><li>COMPSCI 61A</li><li>DATA C8</li><li>UGBA 10</li></ul><span class="meta">12 courses, 5 terms</span></a>
+<a class="card" href="careers/financial-analyst.html" data-keywords="financial analyst finance investment banking analyst investment analyst equity research fp&amp;a analyst corporate finance econ 1 math 51 stat 20 ugba 102a data c8 ugba 10 ugba 103 econ 100a econ 140 business administration, bs (haas) economics, ba statistics, ba"><span class="path">Direct from undergrad</span><h2>Financial Analyst</h2><p>Analyzes financial data to support investment and business decisions. Common preparation is Business Administration or Economics with strong quantitative skills.</p><ul><li>ECON 1</li><li>MATH 51</li><li>STAT 20</li><li>UGBA 102A</li></ul><span class="meta">9 courses, 3 terms</span></a>
+<a class="card" href="careers/physician.html" data-keywords="physician doctor md medical doctor pre-med premed surgeon do biology 1b chem 1a chem 1al math 10a psych 1 stat 2 biology 1a biology 1al chem 3a chem 3al physics 8a chem 3b physics 8b mcellbi 102 molecular and cell biology, ba integrative biology, ba public health, ba"><span class="path">Pre-professional</span><h2>Physician</h2><p>Requires medical school (MD/DO) after a bachelor&#x27;s degree. Berkeley has no pre-med major; students complete medical school prerequisites within any major.</p><ul><li>BIOLOGY 1B</li><li>CHEM 1A</li><li>CHEM 1AL</li><li>BIOLOGY 1A</li></ul><span class="meta">14 courses, 6 terms</span></a>
+<a class="card" href="careers/pharmacist.html" data-keywords="pharmacist pharmacy pharmd pre-pharmacy prepharmacy biology 1b chem 1a chem 1al integbi 131 math 51 stat 2 econ 1 biology 1a biology 1al chem 1b chem 3a chem 3al physics 8a chem 3b chem 3bl integbi 132 mcellbi 102 molecular and cell biology, ba integrative biology, ba"><span class="path">Pre-professional</span><h2>Pharmacist</h2><p>Requires a PharmD from a pharmacy school. Berkeley has no pharmacy major; students complete pharmacy school prerequisites within a related major.</p><ul><li>BIOLOGY 1B</li><li>CHEM 1A</li><li>CHEM 1AL</li><li>BIOLOGY 1A</li></ul><span class="meta">17 courses, 6 terms</span></a>
+<a class="card" href="careers/nurse.html" data-keywords="nurse nursing rn registered nurse nurse practitioner np bsn pre-nursing chem 1a integbi 131 psych 1 stat 2 nusctx 10 chem 1al math 51 biology 1a chem 3a pubhlth 142 integbi 132 integrative biology, ba public health, ba molecular and cell biology, ba"><span class="path">Pre-professional</span><h2>Nurse</h2><p>Berkeley does not offer an undergraduate nursing degree. Common routes are an Entry-Level Master&#x27;s in Nursing (ELMSN) or accelerated BSN after a Berkeley bachelor&#x27;s.</p><ul><li>CHEM 1A</li><li>INTEGBI 131</li><li>PSYCH 1</li><li>STAT 2</li></ul><span class="meta">11 courses, 5 terms</span></a>
+  </div>
+  <p id="none" hidden>Nothing matches that yet. Try a course like COMPSCI 61B.</p>
+  <footer>A student project, not affiliated with UC Berkeley. Course data (2025-26) is curated by hand and marked unverified until it's checked. Confirm your plan with the <a href="https://undergraduate.catalog.berkeley.edu/">official catalog</a> and an advisor.</footer>
+</main>
+<script>
+const cards = [...document.querySelectorAll(".card")];
+document.querySelector("#q").addEventListener("input", (e) => {
+  const words = e.target.value.toLowerCase().split(/\s+/).filter(Boolean);
+  cards.forEach((c) => { c.hidden = !words.every((w) => c.dataset.keywords.includes(w)); });
+  document.querySelector("#none").hidden = cards.some((c) => !c.hidden);
+});
+</script>
+</body>
+</html>

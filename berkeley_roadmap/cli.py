@@ -17,7 +17,7 @@ from rich.table import Table
 from rich.tree import Tree
 
 from .career_mapping.matcher import match_career, resolve_career
-from .config import OUTPUT_DIR, load_dotenv
+from .config import OUTPUT_DIR, PROJECT_ROOT, load_dotenv
 from .models import Career, Catalog
 from .pipeline import get_catalog, ingest
 from .prerequisites.expression import parse
@@ -27,6 +27,7 @@ from .reviews.links import reddit_search_url
 from .roadmap.export import roadmap_to_dict
 from .roadmap.generator import Roadmap, generate_roadmap
 from .visualization.interactive import render_html
+from .visualization.site import build_site
 from .visualization.static_graph import render_dot, render_svg
 
 app = typer.Typer(add_completion=False, help="Generate UC Berkeley course roadmaps for a career.", no_args_is_help=False)
@@ -102,7 +103,7 @@ def _print_roadmap(rm: Roadmap) -> None:
                        f"[dim]({rc.role}; needs: {pre})[/dim]{flag}\n   [italic]{rc.why}[/italic]")
     console.print(tree)
 
-    tt = Table(title="Suggested sequence (roadmap courses only — add breadth/major electives alongside)", header_style="bold")
+    tt = Table(title="Suggested sequence (roadmap courses only, add breadth/major electives alongside)", header_style="bold")
     tt.add_column("Term", justify="right")
     tt.add_column("Courses")
     tt.add_column("Units", justify="right")
@@ -155,6 +156,10 @@ def _write_outputs(rm: Roadmap, fetch_reviews: bool, out_dir: Path) -> dict[str,
 _NICK_TO_DEPT = {"CS": "COMPSCI", "MCB": "MCELLBI", "IB": "INTEGBI", "BIO": "BIOLOGY", "PH": "PUBHLTH", "NST": "NUSCTX"}
 
 
+# Courses Berkeley renumbered; students still search for the old names.
+_RENAMED = {"MATH 1A": "MATH 51", "MATH 1B": "MATH 52"}
+
+
 def resolve_course_code(text: str, catalog: Catalog) -> str:
     """Accept student shorthand: 'cs 61b' -> COMPSCI 61B, 'data 100' -> DATA C100."""
     code = " ".join(text.upper().split())
@@ -162,6 +167,9 @@ def resolve_course_code(text: str, catalog: Catalog) -> str:
     if not m:
         return code
     dept, num = _NICK_TO_DEPT.get(m.group(1), m.group(1)), m.group(2)
+    renamed = _RENAMED.get(f"{dept} {num}")
+    if renamed in catalog.courses:
+        return renamed
     for candidate in (f"{dept} {num}", f"{dept} C{num}"):
         if candidate in catalog.courses:
             return candidate
@@ -250,7 +258,7 @@ def interactive(catalog_year: Optional[str] = None) -> None:
     console.print(Panel.fit(
         "[bold blue]Berkeley Career Roadmap Generator[/bold blue]\n"
         "Find the UC Berkeley majors and courses that lead toward a career, in prerequisite order.\n"
-        "[dim]Data is a curated starting point — always confirm with the official catalog and an advisor.[/dim]",
+        "[dim]Data is a curated starting point. Always confirm with the official catalog and an advisor.[/dim]",
         border_style="yellow"))
     catalog = _load(catalog_year)
     console.print(_careers_table(catalog))
@@ -271,7 +279,7 @@ def interactive(catalog_year: Optional[str] = None) -> None:
         if not code.strip():
             break
         _course_detail(code, catalog)
-    console.print("[bold green]Good luck — Go Bears! 🐻[/bold green]")
+    console.print("[bold green]Good luck and go Bears![/bold green]")
 
 
 @app.command()
@@ -310,6 +318,14 @@ def course(code: str = typer.Argument(..., help='Course code, e.g. "COMPSCI 61B"
     _course_detail(code, _load(catalog_year), fetch_reviews)
 
 
+@app.command("site")
+def site_cmd(out_dir: Path = typer.Option(PROJECT_ROOT / "docs", help="Folder to write the website to"),
+             catalog_year: Optional[str] = typer.Option(None, help="Catalog year (default: latest)")):
+    """Build the static website: a home page plus one interactive roadmap per career."""
+    pages = build_site(_load(catalog_year), out_dir)
+    console.print(f"[green]Wrote {len(pages)} pages to {out_dir}[/green]")
+
+
 @app.command("ingest")
 def ingest_cmd():
     """Validate the seed YAML and (re)build the SQLite database."""
@@ -329,7 +345,7 @@ def graph_check(catalog_year: Optional[str] = typer.Option(None)):
     catalog = _load(catalog_year)
     rep = analyze(catalog.courses)
     console.print(f"[bold]Courses:[/bold] {len(catalog.courses)}")
-    console.print(f"[bold]Cycles:[/bold] {'none ✓' if not rep.cycles else rep.cycles}")
+    console.print(f"[bold]Cycles:[/bold] {'none' if not rep.cycles else rep.cycles}")
     console.print(f"[bold]No prerequisites ({len(rep.roots)}):[/bold] {', '.join(rep.roots)}")
     console.print(f"[bold]Referenced but not in database:[/bold] {', '.join(rep.external) or 'none'}")
     console.print(f"[bold]Longest chain:[/bold] {' → '.join(rep.longest_chain)}")
@@ -362,8 +378,8 @@ def verify(code: str = typer.Argument(..., help='Course code, e.g. "COMPSCI 61B"
     t.add_column("Field")
     t.add_column("This database")
     t.add_column("Official catalog")
-    t.add_row("Title", ours.title if ours else "—", official.title)
-    t.add_row("Units", str(ours.units) if ours else "—", official.units_text)
+    t.add_row("Title", ours.title if ours else "-", official.title)
+    t.add_row("Units", str(ours.units) if ours else "-", official.units_text)
     t.add_row("Prerequisites", (parse(ours.prerequisites).to_text() if ours and ours.prerequisites else "None"),
               "\n".join(f"{r['type']}: {r['text']}" for r in official.requisites) or "None listed")
     console.print(t)

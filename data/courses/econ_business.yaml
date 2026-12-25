@@ -14,7 +14,7 @@ courses:
     units: 4
     level: upper
     description: Intermediate consumer and producer theory, markets, and welfare.
-    prerequisites: ECON 1 and (MATH 1A or MATH 16A)
+    prerequisites: ECON 1 and (MATH 51 or MATH 16A)
     verification: unverified
 
   - code: ECON 100B
@@ -30,7 +30,7 @@ courses:
     units: 4
     level: upper
     description: Regression analysis and causal inference for economic data.
-    prerequisites: ECON 1 and (STAT 20 or STAT 2 or DATA C8) and (MATH 1A or MATH 16A)
+    prerequisites: ECON 1 and (STAT 20 or STAT 2 or DATA C8) and (MATH 51 or MATH 16A)
     verification: unverified
 
   - code: UGBA 10

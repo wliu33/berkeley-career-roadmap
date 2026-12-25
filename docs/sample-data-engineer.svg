@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1270" height="528" viewBox="0 0 1270 528" font-family="Inter, Helvetica, Arial, sans-serif">
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/></marker></defs>
 <rect width="1270" height="528" fill="#FAFAF7"/>
-<text x="30" y="40" font-size="24" font-weight="700" fill="#003262">Data Engineer — UC Berkeley Roadmap</text>
+<text x="30" y="40" font-size="24" font-weight="700" fill="#003262">Data Engineer: UC Berkeley Roadmap</text>
 <text x="30" y="64" font-size="13" fill="#4B5563">Catalog 2025-26 · arrows point from prerequisite to course · dashed arrow = may be taken concurrently · verify with the official catalog</text>
 <rect x="30" y="86" width="230" height="22" rx="11" fill="#10B981" opacity="0.15"/>
 <text x="145.0" y="101" font-size="12" font-weight="700" fill="#10B981" text-anchor="middle">1. FOUNDATIONS</text>
@@ -31,77 +31,77 @@
 <path d="M880,389.0 C925,389.0 925,309.0 882,309.0" fill="none" stroke="#9CA3AF" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
 <path d="M570,309.0 C610.0,309.0 610.0,389.0 648,389.0" fill="none" stroke="#9CA3AF" stroke-width="1.4" marker-end="url(#arrow)"/>
 <path d="M260,309.0 C300.0,309.0 300.0,309.0 338,309.0" fill="none" stroke="#9CA3AF" stroke-width="1.4" marker-end="url(#arrow)"/>
-<g><title>COMPSCI 61A: The Structure and Interpretation of Computer Programs — Programming foundations used in every pipeline.</title>
+<g><title>COMPSCI 61A: The Structure and Interpretation of Computer Programs: Programming foundations used in every pipeline.</title>
 <rect x="30" y="120" width="230" height="58" rx="10" fill="#003262" stroke="#FDB515" stroke-width="3"/>
 <text x="42" y="143" font-size="14" font-weight="700" fill="#ffffff">COMPSCI 61A</text>
 <text x="250" y="142" font-size="10" fill="#ffffff" text-anchor="end" opacity="0.8">CORE</text>
 <text x="42" y="163" font-size="11" fill="#ffffff" opacity="0.9">The Structure and Interpretati…</text></g>
-<g><title>DATA C8: Foundations of Data Science — First exposure to working with real datasets in Python.</title>
+<g><title>DATA C8: Foundations of Data Science: First exposure to working with real datasets in Python.</title>
 <rect x="30" y="200" width="230" height="58" rx="10" fill="#003262" stroke="#FDB515" stroke-width="3"/>
 <text x="42" y="223" font-size="14" font-weight="700" fill="#ffffff">DATA C8</text>
 <text x="250" y="222" font-size="10" fill="#ffffff" text-anchor="end" opacity="0.8">CORE</text>
 <text x="42" y="243" font-size="11" fill="#ffffff" opacity="0.9">Foundations of Data Science</text></g>
-<g><title>MATH 1A: Calculus — Prerequisite for MATH 1B.</title>
+<g><title>MATH 51: Calculus I: Prerequisite for MATH 52.</title>
 <rect x="30" y="280" width="230" height="58" rx="10" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.5"/>
-<text x="42" y="303" font-size="14" font-weight="700" fill="#1f2937">MATH 1A</text>
+<text x="42" y="303" font-size="14" font-weight="700" fill="#1f2937">MATH 51</text>
 <text x="250" y="302" font-size="10" fill="#1f2937" text-anchor="end" opacity="0.8">PREREQUISITE</text>
-<text x="42" y="323" font-size="11" fill="#1f2937" opacity="0.9">Calculus</text></g>
-<g><title>DATA C104: Human Contexts and Ethics of Data — Ethics and governance of data you will be responsible for.</title>
+<text x="42" y="323" font-size="11" fill="#1f2937" opacity="0.9">Calculus I</text></g>
+<g><title>DATA C104: Human Contexts and Ethics of Data: Ethics and governance of data you will be responsible for.</title>
 <rect x="30" y="360" width="230" height="58" rx="10" fill="#ffffff" stroke="#7C3AED" stroke-width="2" stroke-dasharray="6 4"/>
 <text x="42" y="383" font-size="14" font-weight="700" fill="#3b0764">DATA C104</text>
 <text x="250" y="382" font-size="10" fill="#3b0764" text-anchor="end" opacity="0.8">ELECTIVE</text>
 <text x="42" y="403" font-size="11" fill="#3b0764" opacity="0.9">Human Contexts and Ethics of D…</text></g>
-<g><title>COMPSCI 61B: Data Structures — Data structures and algorithms underpin efficient data processing.</title>
+<g><title>COMPSCI 61B: Data Structures: Data structures and algorithms underpin efficient data processing.</title>
 <rect x="340" y="120" width="230" height="58" rx="10" fill="#003262" stroke="#FDB515" stroke-width="3"/>
 <text x="352" y="143" font-size="14" font-weight="700" fill="#ffffff">COMPSCI 61B</text>
 <text x="560" y="142" font-size="10" fill="#ffffff" text-anchor="end" opacity="0.8">CORE</text>
 <text x="352" y="163" font-size="11" fill="#ffffff" opacity="0.9">Data Structures</text></g>
-<g><title>COMPSCI 70: Discrete Mathematics and Probability Theory — Discrete math and probability for reasoning about systems.</title>
+<g><title>COMPSCI 70: Discrete Mathematics and Probability Theory: Discrete math and probability for reasoning about systems.</title>
 <rect x="340" y="200" width="230" height="58" rx="10" fill="#E6F0F7" stroke="#3B7EA1" stroke-width="2"/>
 <text x="352" y="223" font-size="14" font-weight="700" fill="#0b2540">COMPSCI 70</text>
 <text x="560" y="222" font-size="10" fill="#0b2540" text-anchor="end" opacity="0.8">RECOMMENDED</text>
 <text x="352" y="243" font-size="11" fill="#0b2540" opacity="0.9">Discrete Mathematics and Proba…</text></g>
-<g><title>MATH 1B: Calculus — Prerequisite for MATH 54.</title>
+<g><title>MATH 52: Calculus II: Prerequisite for MATH 54.</title>
 <rect x="340" y="280" width="230" height="58" rx="10" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.5"/>
-<text x="352" y="303" font-size="14" font-weight="700" fill="#1f2937">MATH 1B</text>
+<text x="352" y="303" font-size="14" font-weight="700" fill="#1f2937">MATH 52</text>
 <text x="560" y="302" font-size="10" fill="#1f2937" text-anchor="end" opacity="0.8">PREREQUISITE</text>
-<text x="352" y="323" font-size="11" fill="#1f2937" opacity="0.9">Calculus</text></g>
-<g><title>COMPSCI 61C: Great Ideas of Computer Architecture (Machine Structures) — Memory, caching, and parallelism explain pipeline performance.</title>
+<text x="352" y="323" font-size="11" fill="#1f2937" opacity="0.9">Calculus II</text></g>
+<g><title>COMPSCI 61C: Great Ideas of Computer Architecture (Machine Structures): Memory, caching, and parallelism explain pipeline performance.</title>
 <rect x="650" y="120" width="230" height="58" rx="10" fill="#003262" stroke="#FDB515" stroke-width="3"/>
 <text x="662" y="143" font-size="14" font-weight="700" fill="#ffffff">COMPSCI 61C</text>
 <text x="870" y="142" font-size="10" fill="#ffffff" text-anchor="end" opacity="0.8">CORE</text>
 <text x="662" y="163" font-size="11" fill="#ffffff" opacity="0.9">Great Ideas of Computer Archit…</text></g>
-<g><title>DATA C100: Principles and Techniques of Data Science — Data cleaning, SQL, and pandas — daily data-engineering tools.</title>
+<g><title>DATA C100: Principles and Techniques of Data Science: Data cleaning, SQL, and pandas, daily data-engineering tools.</title>
 <rect x="650" y="280" width="230" height="58" rx="10" fill="#003262" stroke="#FDB515" stroke-width="3"/>
 <text x="662" y="303" font-size="14" font-weight="700" fill="#ffffff">DATA C100</text>
 <text x="870" y="302" font-size="10" fill="#ffffff" text-anchor="end" opacity="0.8">CORE</text>
 <text x="662" y="323" font-size="11" fill="#ffffff" opacity="0.9">Principles and Techniques of D…</text></g>
-<g><title>MATH 54: Linear Algebra and Differential Equations — Prerequisite for DATA C100.</title>
+<g><title>MATH 54: Linear Algebra and Differential Equations: Prerequisite for DATA C100.</title>
 <rect x="650" y="360" width="230" height="58" rx="10" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.5"/>
 <text x="662" y="383" font-size="14" font-weight="700" fill="#1f2937">MATH 54</text>
 <text x="870" y="382" font-size="10" fill="#1f2937" text-anchor="end" opacity="0.8">PREREQUISITE</text>
 <text x="662" y="403" font-size="11" fill="#1f2937" opacity="0.9">Linear Algebra and Differentia…</text></g>
-<g><title>COMPSCI 170: Efficient Algorithms and Intractable Problems — Algorithmic thinking for large-scale processing.</title>
+<g><title>COMPSCI 170: Efficient Algorithms and Intractable Problems: Algorithmic thinking for large-scale processing.</title>
 <rect x="650" y="200" width="230" height="58" rx="10" fill="#ffffff" stroke="#7C3AED" stroke-width="2" stroke-dasharray="6 4"/>
 <text x="662" y="223" font-size="14" font-weight="700" fill="#3b0764">COMPSCI 170</text>
 <text x="870" y="222" font-size="10" fill="#3b0764" text-anchor="end" opacity="0.8">ELECTIVE</text>
 <text x="662" y="243" font-size="11" fill="#3b0764" opacity="0.9">Efficient Algorithms and Intra…</text></g>
-<g><title>COMPSCI 186: Introduction to Database Systems — Database internals, query optimization, and transactions.</title>
+<g><title>COMPSCI 186: Introduction to Database Systems: Database internals, query optimization, and transactions.</title>
 <rect x="960" y="200" width="230" height="58" rx="10" fill="#003262" stroke="#FDB515" stroke-width="3"/>
 <text x="972" y="223" font-size="14" font-weight="700" fill="#ffffff">COMPSCI 186</text>
 <text x="1180" y="222" font-size="10" fill="#ffffff" text-anchor="end" opacity="0.8">CORE</text>
 <text x="972" y="243" font-size="11" fill="#ffffff" opacity="0.9">Introduction to Database Systems</text></g>
-<g><title>DATA 101: Data Engineering — Dedicated data engineering course (pipelines, data models, scale).</title>
+<g><title>DATA C101: Data Engineering: Dedicated data engineering course (pipelines, data models, scale).</title>
 <rect x="960" y="360" width="230" height="58" rx="10" fill="#003262" stroke="#FDB515" stroke-width="3"/>
-<text x="972" y="383" font-size="14" font-weight="700" fill="#ffffff">DATA 101</text>
+<text x="972" y="383" font-size="14" font-weight="700" fill="#ffffff">DATA C101</text>
 <text x="1180" y="382" font-size="10" fill="#ffffff" text-anchor="end" opacity="0.8">CORE</text>
 <text x="972" y="403" font-size="11" fill="#ffffff" opacity="0.9">Data Engineering</text></g>
-<g><title>COMPSCI 162: Operating Systems and System Programming — Operating systems and distributed-systems concepts behind data platforms.</title>
+<g><title>COMPSCI 162: Operating Systems and System Programming: Operating systems and distributed-systems concepts behind data platforms.</title>
 <rect x="960" y="280" width="230" height="58" rx="10" fill="#E6F0F7" stroke="#3B7EA1" stroke-width="2"/>
 <text x="972" y="303" font-size="14" font-weight="700" fill="#0b2540">COMPSCI 162</text>
 <text x="1180" y="302" font-size="10" fill="#0b2540" text-anchor="end" opacity="0.8">RECOMMENDED</text>
 <text x="972" y="323" font-size="11" fill="#0b2540" opacity="0.9">Operating Systems and System P…</text></g>
-<g><title>COMPSCI 168: Introduction to the Internet - Architecture and Protocols — Networking fundamentals for distributed data systems.</title>
+<g><title>COMPSCI 168: Introduction to the Internet - Architecture and Protocols: Networking fundamentals for distributed data systems.</title>
 <rect x="960" y="120" width="230" height="58" rx="10" fill="#ffffff" stroke="#7C3AED" stroke-width="2" stroke-dasharray="6 4"/>
 <text x="972" y="143" font-size="14" font-weight="700" fill="#3b0764">COMPSCI 168</text>
 <text x="1180" y="142" font-size="10" fill="#3b0764" text-anchor="end" opacity="0.8">ELECTIVE</text>

@@ -9,7 +9,7 @@ courses:
       Programming fundamentals in Python, Scheme, and SQL: higher-order functions, recursion,
       data abstraction, object-oriented programming, interpreters, and declarative programming.
     prerequisites: null
-    prerequisites_note: MATH 1A is recommended (may be taken concurrently).
+    prerequisites_note: MATH 51 is recommended (may be taken concurrently).
     verification: unverified
 
   - code: COMPSCI 61B

@@ -87,7 +87,7 @@ courses:
     units: 4
     level: lower
     description: Mechanics and waves for life-science students.
-    prerequisites: MATH 1A or MATH 10A or MATH 16A
+    prerequisites: MATH 51 or MATH 10A or MATH 16A
     verification: unverified
 
   - code: PHYSICS 8B
@@ -144,5 +144,5 @@ courses:
     units: 4
     level: upper
     description: Biostatistics with public-health applications.
-    prerequisites: MATH 1A or MATH 10A or MATH 16A
+    prerequisites: MATH 51 or MATH 10A or MATH 16A
     verification: unverified

@@ -8,7 +8,8 @@ courses:
     description: >-
       Linear algebra through engineering applications: imaging, circuits, and
       least squares, with hands-on labs.
-    prerequisites: MATH 1A*
+    prerequisites: MATH 51*
+    prerequisites_note: Not listed in a December 2026 search of the catalog. Check with EECS for the current equivalent.
     verification: unverified
 
   - code: EECS 16B
@@ -17,7 +18,7 @@ courses:
     level: lower
     description: >-
       Continues EECS 16A: differential equations, control, SVD/PCA, and robotics-oriented labs.
-    prerequisites: EECS 16A and MATH 1B*
+    prerequisites: EECS 16A and MATH 52*
     verification: unverified
 
   - code: EECS 126
@@ -28,21 +29,22 @@ courses:
     prerequisites: COMPSCI 70 and (MATH 54 or EECS 16B)
     verification: unverified
 
-  - code: MATH 1A
-    title: Calculus
+  - code: MATH 51
+    title: Calculus I
     units: 4
     level: lower
     description: Limits, derivatives, and integrals of functions of one variable.
     prerequisites: null
-    prerequisites_note: Requires readiness in precalculus (see math placement guidance).
+    prerequisites_note: Formerly MATH 1A. Requires readiness in precalculus (see math placement guidance).
     verification: unverified
 
-  - code: MATH 1B
-    title: Calculus
+  - code: MATH 52
+    title: Calculus II
     units: 4
     level: lower
     description: Integration techniques, sequences and series, and introductory differential equations.
-    prerequisites: MATH 1A
+    prerequisites: MATH 51
+    prerequisites_note: Formerly MATH 1B.
     verification: unverified
 
   - code: MATH 10A
@@ -57,7 +59,7 @@ courses:
     title: Analytic Geometry and Calculus
     units: 3
     level: lower
-    description: Calculus for business and social-science students (accepted by some majors in place of MATH 1A).
+    description: Calculus for business and social-science students (accepted by some majors in place of MATH 51).
     prerequisites: null
     verification: unverified
 
@@ -66,7 +68,7 @@ courses:
     units: 4
     level: lower
     description: Partial derivatives, multiple integrals, and vector calculus.
-    prerequisites: MATH 1B
+    prerequisites: MATH 52
     verification: unverified
 
   - code: MATH 54
@@ -74,7 +76,7 @@ courses:
     units: 4
     level: lower
     description: Matrices, vector spaces, eigenvalues, and linear differential equations.
-    prerequisites: MATH 1B
+    prerequisites: MATH 52
     verification: unverified
 
   - code: MATH 56
@@ -82,7 +84,7 @@ courses:
     units: 4
     level: lower
     description: Computational linear algebra; accepted for linear algebra in some majors.
-    prerequisites: MATH 1A
+    prerequisites: MATH 51
     verification: unverified
 
   - code: STAT 2
@@ -99,7 +101,7 @@ courses:
     level: lower
     description: Data, probability, and inference with computing; common prerequisite for social-science majors.
     prerequisites: null
-    prerequisites_note: Some terms list MATH 1A or equivalent as a prerequisite or corequisite.
+    prerequisites_note: Some terms list MATH 51 or equivalent as a prerequisite or corequisite.
     verification: unverified
 
   - code: STAT 133
@@ -115,7 +117,7 @@ courses:
     units: 4
     level: upper
     description: Random variables, distributions, expectation, limit theorems, and conditional probability.
-    prerequisites: MATH 1B
+    prerequisites: MATH 52
     prerequisites_note: Linear algebra and an intro statistics course are recommended.
     verification: unverified
 

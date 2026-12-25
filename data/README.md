@@ -4,9 +4,9 @@ Hand-curated YAML that the ETL step (`python main.py ingest`) validates and load
 
 **Verification status matters.** Every record carries `verification`:
 
-- `unverified` — curated from general knowledge of the Berkeley catalog; prerequisites and units
+- `unverified`: curated from general knowledge of the Berkeley catalog; prerequisites and units
   may be out of date. Treat as a starting point and confirm in the official catalog.
-- `verified` — checked against the official UC Berkeley catalog page listed in `sources`
+- `verified`: checked against the official UC Berkeley catalog page listed in `sources`
   (set automatically by `python main.py verify <CODE> --catalog-id <ID>`).
 
 Descriptions are short original summaries, not copies of catalog text.
