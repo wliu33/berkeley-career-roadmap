@@ -1,29 +1,22 @@
 # Berkeley Career Roadmaps
 
-Pick a career and see which UC Berkeley majors and courses lead there, in the order you'd need to take them.
+Pick a career and see which Berkeley courses you'd need for it, in the order you'd take them.
 
-**[Try it here](https://wliu33.github.io/berkeley-career-roadmap/)**
+**[Try it here!](https://wliu33.github.io/berkeley-career-roadmap/)**
 
 ![Data engineer roadmap](docs/sample-data-engineer.svg)
 
-Course planning at Berkeley means jumping between the catalog, major requirements, and Reddit threads. This puts the
-prerequisite chain for a career in one interactive map. Hover over a course to see everything it depends on and
-everything it unlocks, or click it for details.
+If you go to Berkeley, you know that planning your classes means having a million tabs open: the catalog, your major requirements, and a bunch of Reddit threads. I wanted to see everything in one place, so this turns it into a map. If you hover over a course, you'll see what you need to take before it and what it unlocks. You can also click on it for more details.
 
-**Careers so far:** Data Engineer, Software Engineer, Data Scientist, Machine Learning Engineer, Product Manager,
-Financial Analyst, Physician, Pharmacist, Nurse
+Right now there are 9 careers: data engineer, software engineer, data scientist, machine learning engineer, product manager, financial analyst, physician, pharmacist, and nurse.
 
 ## How it works
 
-1. **Data:** 64 courses, 9 majors, and 9 careers live in YAML files. They're validated, then loaded into SQLite.
-2. **Prerequisites:** a small parser reads rules like `DATA C8 and (COMPSCI 61A or DATA C88C) and MATH 54*`, where `*`
-   means you can take it at the same time.
-3. **Graph:** NetworkX turns those rules into a directed graph and checks it for cycles.
-4. **Roadmap:** starting from a career's courses, it works backward to add missing prerequisites. When there's a
-   choice, it picks the option that reuses courses already in the plan. Then it schedules everything into terms.
-5. **Output:** an interactive web page, an SVG, and JSON.
+The data for 64 courses, 9 majors, and 9 careers is in YAML files, which get checked and loaded into SQLite. Then I wrote a small parser to read prerequisites like `DATA C8 and (COMPSCI 61A or DATA C88C) and MATH 54*` (the `*` means you can take it at the same time).
 
-## Run it
+NetworkX turns all of that into a graph. When you pick a career, it starts from the courses you need and works backwards to fill in any prerequisites that are missing. If there's more than one option, it goes with courses that are already in your plan. After that, it splits everything up by term.
+
+## How to run it
 
 ```bash
 git clone https://github.com/wliu33/berkeley-career-roadmap.git
@@ -33,37 +26,34 @@ pip install -r requirements-dev.txt
 python main.py
 ```
 
-Other commands:
+Here are some other things you can do:
 
 ```bash
-python main.py careers                                  # list careers
-python main.py generate "Data Engineer"                 # build one roadmap and open it
-python main.py generate "ML engineer" -c "CS 61A"       # skip courses you've already taken
-python main.py course "cs 61b"                          # look up one course
-python main.py graph-check                              # look for cycles and missing courses
-python main.py site                                     # rebuild the website in docs/
-pytest                                                  # run the tests
+python main.py careers                              # see all the careers
+python main.py generate "Data Engineer"             # make one roadmap and open it
+python main.py generate "ML engineer" -c "CS 61A"   # leave out classes you already took
+python main.py course "cs 61b"                      # look up a course
+python main.py graph-check                          # check for loops and missing courses
+python main.py site                                 # rebuild the website
+pytest                                              # run the tests
 ```
 
-Shorthand works, so `cs 61b` finds COMPSCI 61B and `math 1a` finds MATH 51, its new number.
+You don't have to type the full course name. `cs 61b` works for COMPSCI 61B, and `math 1a` will find MATH 51 since that's the new number.
 
-## About the data
+## Before you use this to plan your classes
 
-I curated the course data by hand, so it can be out of date. Every course is marked **unverified** until it's checked
-against the [official catalog](https://undergraduate.catalog.berkeley.edu/), and the site shows that label. To check a
-course, find its number in the catalog URL and run:
+This isn't an official Berkeley tool, so please double check with an advisor!
+
+Some of the course info might be out of date. Courses are marked **unverified** until they've been checked against the [official catalog](https://undergraduate.catalog.berkeley.edu/). If you want to check one, get its number from the catalog URL and run this:
 
 ```bash
 python main.py verify "COMPSCI 61B" --catalog-id 1044261 --apply
 ```
 
-This isn't an official Berkeley tool. Confirm your plan with an advisor.
+For student opinions, there are links to r/berkeley, Berkeleytime, and Rate My Professors. If you want Reddit thread titles to show up too, add your own API keys to `.env` (there's an example in `.env.example`).
 
-Student opinions are links to r/berkeley, Berkeleytime, and Rate My Professors. You can also show Reddit thread titles
-by adding your own API keys to `.env` (see `.env.example`).
+## What I want to add next
 
-## What's next
-
-- Check every course against the official catalog
-- Show which courses are only offered in fall or spring
-- Add more careers and majors, starting with cognitive science
+- Check all of the courses against the catalog
+- Show which classes are only offered in the fall or spring
+- More careers and majors, starting with cognitive science since that's one of mine
